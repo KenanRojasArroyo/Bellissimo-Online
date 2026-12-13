@@ -1,0 +1,51 @@
+.card-registros {
+    width: 92%;
+    max-width: 420px;
+}
+
+.card-registros .card-body {
+    padding: 1.25rem 1.35rem !important;
+}
+
+/* Header integrado dentro de la tarjeta */
+.registros-card-header {
+    padding: 0.85rem 1.25rem;
+    background-color: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo-header {
+    height: 42px;
+    width: auto;
+}
+
+.reloj-header {
+    font-size: 1.3rem;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+}
+
+.fecha-header {
+    font-size: 0.78rem;
+}
+
+/* Lista de registros del dia */
+.lista-registros {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.lista-registros .list-group-item {
+    padding: 0.85rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    background-color: #FFFFFF;
+    border-color: var(--line);
+}
+
+.lista-registros .badge {
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.42rem 0.72rem;
+}
