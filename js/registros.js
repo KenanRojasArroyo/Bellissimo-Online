@@ -189,10 +189,19 @@ async function cargarDatosYEstadoDelDia() {
         const empSnap = await getDoc(empRef);
 
         if (!empSnap.exists()) {
+            const correoNormalizado = usuarioActual.email.toLowerCase();
+            const autSnap = await getDoc(doc(db, "autorizados", correoNormalizado));
+
+            if (!autSnap.exists()) {
+                await signOut(auth);
+                mostrarAlerta("Tu correo no está autorizado. Solicita acceso al administrador.");
+                return;
+            }
+
             datosEmpleado = {
                 nombre: usuarioActual.displayName || usuarioActual.email,
-                correo: usuarioActual.email,
-                puesto: "Por asignar",
+                correo: correoNormalizado,
+                puesto: autSnap.data().puesto || "Por asignar",
                 rol: "empleado",
                 activo: true
             };
