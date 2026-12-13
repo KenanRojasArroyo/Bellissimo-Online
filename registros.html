@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registros - Bellissimo Florería</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/registros.css" />
+</head>
+
+<body class="app-viewport">
+
+    <main class="main-wrapper">
+        <div class="card card-registros shadow border-0 overflow-hidden">
+
+            <!-- Header integrado dentro de la tarjeta -->
+            <div class="card-header registros-card-header d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2 overflow-hidden">
+                    <img src="img/logoBellissimo.png" alt="Bellissimo Florería" class="logo-header flex-shrink-0">
+                    <div class="text-start overflow-hidden">
+                        <div class="small text-muted lh-1">Hola,</div>
+                        <h6 id="saludo-empleado" class="fw-bold mb-0 text-truncate">Cargando...</h6>
+                    </div>
+                </div>
+
+                <div class="text-end flex-shrink-0 ms-2">
+                    <div id="reloj-vivo" class="reloj-header fw-bold lh-1">--:--:--</div>
+                    <div id="fecha-actual" class="fecha-header text-muted mt-1"></div>
+                </div>
+            </div>
+
+            <!-- Cuerpo de la tarjeta con los registros -->
+            <div class="card-body text-center">
+
+                <!-- Resumen de los registros del dia -->
+                <ul class="list-group lista-registros text-start mb-4 shadow-sm">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Entrada</span>
+                        <span id="hora-1" class="badge bg-light text-secondary border">Pendiente</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Descanso</span>
+                        <span id="hora-2" class="badge bg-light text-secondary border">Pendiente</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Regreso</span>
+                        <span id="hora-3" class="badge bg-light text-secondary border">Pendiente</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fw-bold">Salida</span>
+                        <span id="hora-4" class="badge bg-light text-secondary border">Pendiente</span>
+                    </li>
+                </ul>
+
+                <!-- Boton principal dinamico -->
+                <button id="btn-registrar" class="btn btn-lg w-100 py-3 fw-bold shadow-sm mt-2 mb-2" disabled>
+                    Cargando estado...
+                </button>
+
+                <!-- Acciones inferiores -->
+                <div class="d-flex justify-content-between align-items-center gap-2 mt-3">
+                    <a id="link-admin" href="admin.html" class="btn btn-sm btn-outline-primary d-none">
+                        Panel Admin
+                    </a>
+                    <button id="btn-logout" type="button" class="btn btn-sm btn-registrar-principal ms-auto">
+                        Cerrar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center text-muted app-footer">
+        &copy; 2027 Bellissimo Florería
+    </footer>
+
+    <!-- Modal / Bottom-sheet de error superpuesto -->
+    <div id="modal-error" class="error-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="texto-estado">
+        <div class="error-sheet">
+            <button id="btn-cerrar-error" type="button" class="btn-cerrar-sheet" aria-label="Cerrar">
+                &times;
+            </button>
+
+            <div class="error-icon-wrap" aria-hidden="true">
+                <span class="error-exclamation">!</span>
+            </div>
+
+            <p id="texto-estado" class="error-mensaje mb-4">
+                Ocurrió un error al verificar tu ubicación.
+            </p>
+
+            <button id="btn-reintentar" type="button" class="btn btn-lg w-100 py-3 fw-bold btn-reintentar-sheet">
+                Reintentar
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="js/registros.js"></script>
+</body>
+
+</html>
