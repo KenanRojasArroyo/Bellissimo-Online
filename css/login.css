@@ -1,0 +1,18 @@
+.card-login {
+    width: 82%;
+    max-width: 340px;
+}
+
+.card-login .card-body {
+    padding: 1.5rem 1.35rem !important;
+}
+
+.logo-login {
+    max-height: 75px;
+    width: auto;
+}
+
+.btn-google-ancho {
+    width: 100%;
+    min-width: auto;
+}
