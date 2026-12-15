@@ -33,7 +33,8 @@ setInterval(() => {
     const reloj = document.getElementById("reloj-vivo");
     if (reloj) {
         reloj.textContent = new Date().toLocaleTimeString("es-MX", {
-            hour: "2-digit", minute: "2-digit", second: "2-digit"
+            hour: "2-digit",
+            minute: "2-digit"
         });
     }
 }, 1000);
@@ -210,7 +211,7 @@ async function cargarDatosYEstadoDelDia() {
             datosEmpleado = empSnap.data();
         }
 
-        document.getElementById("saludo-empleado").textContent = datosEmpleado.nombre;
+        document.getElementById("saludo-empleado").textContent = obtenerPrimerNombre(datosEmpleado.nombre);
 
         if (datosEmpleado.rol === "admin") {
             linkAdmin.classList.remove("d-none");
@@ -306,3 +307,9 @@ async function ejecutarRegistroChecada() {
 }
 
 btnRegistrar.addEventListener("click", ejecutarRegistroChecada);
+
+function obtenerPrimerNombre(nombreCompleto = "") {
+    const limpio = nombreCompleto.trim();
+    if (!limpio) return "Usuario";
+    return limpio.split(/\s+/)[0];
+}
