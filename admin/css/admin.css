@@ -1,0 +1,632 @@
+:root {
+    --admin-max: 1280px;
+    --field-border: rgba(143, 78, 90, .32);
+    --field-ring: 0 0 0 3px rgba(216, 163, 168, .38);
+    --ink-faint: #85696F;
+    --ink-ghost: #BFA8AD;
+    --hover-tint: rgba(246, 205, 210, .28);
+    --surface-inset: rgba(250, 242, 233, .75);
+    --ok-bg: #DCE8D2;
+    --ok-ink: #3F5238;
+    --warn-bg: #FBE6E8;
+    --danger: #A8404F;
+}
+
+/* ---------- Estructura ---------- */
+
+.admin-full-wrapper {
+    width: 100%;
+    max-width: var(--admin-max);
+    min-height: 100vh;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-main {
+    flex: 0 0 auto;
+}
+
+.admin-full-wrapper > .app-footer {
+    margin-top: auto !important;
+    padding-top: 1rem;
+}
+
+/* Barra superior */
+.admin-full-wrapper > header.card {
+    background-color: var(--cream);
+}
+
+.admin-card-header {
+    padding: 0.85rem 1.25rem;
+    background-color: var(--cream);
+    border-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "marca nav reloj";
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.admin-marca { grid-area: marca; min-width: 0; }
+.admin-reloj { grid-area: reloj; }
+.admin-nav   { grid-area: nav; }
+
+.logo-header {
+    height: 42px;
+    width: auto;
+}
+
+.reloj-header {
+    font-size: clamp(1rem, 1.9vw, 1.3rem);
+    color: var(--ink);
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fecha-header {
+    font-size: 0.78rem;
+}
+
+/* ---------- Navegación por secciones ---------- */
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.admin-nav-btn,
+.admin-nav-btn:hover,
+.admin-nav-btn:focus-visible {
+    flex: 0 0 auto;
+    color: var(--ink) !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.4rem clamp(0.45rem, 1.3vw, 0.9rem);
+    font-weight: 500;
+    font-size: clamp(0.74rem, 1.1vw, 0.85rem);
+    white-space: nowrap;
+}
+
+.admin-nav-btn::before {
+    display: none !important;
+}
+
+@media (hover: hover) {
+    .admin-nav-btn:not(.active):hover {
+        background-color: var(--hover-tint) !important;
+    }
+}
+
+.admin-nav-btn:focus-visible {
+    outline: 2px solid var(--rose-deeper);
+    outline-offset: 1px;
+}
+
+.admin-nav-btn.active,
+.admin-nav-btn.active:hover,
+.admin-nav-btn.active:focus-visible {
+    color: #FFF8F2 !important;
+    background-color: var(--ink) !important;
+    font-weight: 600;
+}
+
+/* ---------- Paneles y encabezados de vista ---------- */
+
+.vista-panel .card-body {
+    padding: 1.25rem 1.35rem;
+}
+
+@media (min-width: 768px) {
+    .vista-panel .card-body { padding: 1.5rem 1.75rem; }
+}
+
+.admin-vista-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.85rem 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.admin-titulo {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.admin-subtitulo {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.admin-vista-controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Bandeja de filtros y formularios de alta */
+.admin-toolbar,
+.admin-toolbar.row {
+    margin-top: 0;
+    margin-bottom: 1.1rem;
+    padding: 0.85rem 0.6rem;
+    background-color: var(--surface-inset);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.admin-toolbar.row {
+    --bs-gutter-y: 0;
+    row-gap: 0.75rem;
+}
+
+.admin-toolbar .form-label {
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+}
+
+.admin-toolbar .btn {
+    min-height: 40px;
+}
+
+/* ---------- Botones de administración ---------- */
+
+.btn-admin-sec {
+    --fill: var(--ink);
+    background-color: transparent;
+    color: var(--ink);
+    border: 1px solid rgba(143, 78, 90, .5);
+}
+
+/* Botón Eliminar: rojo marcado en reposo y relleno rojo al pasar el cursor */
+.btn-admin-peligro {
+    --rojo-accion: #C92A3E;
+    --fill: var(--rojo-accion);
+    color: var(--rojo-accion) !important;
+    background-color: rgba(201, 42, 62, 0.08) !important;
+    border: 1px solid var(--rojo-accion) !important;
+}
+
+@media (hover: hover) {
+    .btn-admin-sec:hover,
+    .btn-admin-sec:hover span {
+        color: #FFF8F2;
+        border-color: var(--ink);
+    }
+    .btn-admin-peligro:hover {
+        color: #FFF8F2 !important;
+        background-color: var(--rojo-accion) !important;
+        border-color: var(--rojo-accion) !important;
+    }
+}
+
+.btn-admin-sec:active,
+.btn-admin-sec:focus-visible {
+    color: #FFF8F2;
+    border-color: var(--ink);
+}
+
+.btn-admin-peligro:active,
+.btn-admin-peligro:focus-visible {
+    color: #FFF8F2 !important;
+    background-color: var(--rojo-accion) !important;
+    border-color: var(--rojo-accion) !important;
+}
+
+.btn.btn-admin-sec:disabled,
+.btn.btn-admin-sec.disabled {
+    color: var(--ink) !important;
+    border-color: rgba(143, 78, 90, .5) !important;
+}
+
+.btn.btn-admin-peligro:disabled,
+.btn.btn-admin-peligro.disabled {
+    color: var(--rojo-accion) !important;
+    border-color: var(--rojo-accion) !important;
+}
+
+/* ---------- Campos: filtros, selectores y formularios ---------- */
+
+.input-fecha-admin,
+.input-fecha-admin:hover,
+.input-fecha-admin:focus,
+.input-fecha-admin:focus-visible,
+.input-fecha-admin:active,
+.select-filtro-admin,
+.select-filtro-admin:hover,
+.select-filtro-admin:focus,
+.select-filtro-admin:focus-visible,
+.select-filtro-admin:active {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    color: var(--ink) !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--field-border) !important;
+    border-radius: 999px;
+    box-shadow: none !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.input-fecha-admin:focus-visible,
+.select-filtro-admin:focus-visible,
+.input-fecha-admin[aria-expanded="true"],
+.select-filtro-admin[aria-expanded="true"] {
+    border-color: var(--rose-deeper) !important;
+    box-shadow: var(--field-ring) !important;
+}
+
+.input-fecha-admin::before,
+.select-filtro-admin::before {
+    display: none !important;
+}
+
+.input-fecha-admin span,
+.input-fecha-admin svg,
+.select-filtro-admin span,
+.select-filtro-admin:hover span,
+.select-filtro-admin:focus span,
+.select-filtro-admin:focus-visible span,
+.select-filtro-admin:active span {
+    color: var(--ink) !important;
+}
+
+.input-fecha-admin svg { opacity: .75; }
+
+.input-puesto,
+.select-rol {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    color: var(--ink);
+    background-color: #FFFFFF;
+    border: 1px solid var(--field-border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.select-rol { padding-right: 2.25rem; }
+
+.input-puesto::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+}
+
+.input-puesto:focus,
+.select-rol:focus {
+    color: var(--ink);
+    background-color: #FFFFFF;
+    border-color: var(--rose-deeper);
+    box-shadow: var(--field-ring);
+}
+
+/* Campos compactos dentro de tablas */
+.tabla-admin .input-puesto { width: 100%; min-width: 80px; }
+.tabla-admin .select-rol   { width: 100%; min-width: 100px; }
+
+.tabla-admin .input-puesto,
+.tabla-admin .select-rol {
+    min-height: 34px;
+    padding-block: 0.25rem;
+    font-size: 0.88rem;
+}
+
+/* ---------- Calendario desplegable ---------- */
+
+.fecha-picker-dropdown { position: relative; }
+
+.calendario-custom-popover {
+    width: 290px;
+    margin-top: 0.4rem !important;
+    padding: 1rem;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background-color: #FFFDFB;
+    box-shadow: 0 18px 36px -14px rgba(143, 78, 90, 0.35);
+    z-index: 1060;
+}
+
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+}
+
+.cal-mes-titulo {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-block;
+}
+
+.cal-mes-titulo::first-letter { text-transform: uppercase; }
+
+.cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background-color: #FFFFFF;
+    color: var(--ink);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.cal-nav-btn:hover { background-color: var(--blush); }
+
+.cal-grid-dias-semana,
+.cal-grid-fechas {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.cal-grid-dias-semana span {
+    padding: 0.25rem 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.cal-dia-btn {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-dia-btn:hover { background-color: var(--blush); }
+.cal-dia-btn.otro-mes { color: var(--ink-ghost); }
+.cal-dia-btn.hoy { border: 1px solid var(--ink); }
+
+.cal-dia-btn.seleccionado {
+    background-color: var(--ink);
+    color: #FFF8F2;
+    font-weight: 600;
+}
+
+.cal-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.65rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.cal-accion-btn {
+    padding: 0.2rem 0.6rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cal-accion-btn:hover { background-color: var(--blush); }
+
+/* ---------- Dropdown de empleados ---------- */
+
+.filtro-empleado-dropdown { position: relative; }
+
+.menu-empleados-custom {
+    margin-top: 0.35rem !important;
+    padding: 0.35rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background-color: #FFFDFB;
+    box-shadow: 0 16px 34px -14px rgba(143, 78, 90, 0.35);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.menu-empleados-custom .dropdown-item {
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-empleados-custom .dropdown-item:hover,
+.menu-empleados-custom .dropdown-item:focus {
+    background-color: var(--blush);
+    color: var(--ink);
+}
+
+.menu-empleados-custom .dropdown-item.active,
+.menu-empleados-custom .dropdown-item:active {
+    background-color: var(--ink);
+    color: #FFF8F2;
+    font-weight: 600;
+}
+
+/* ---------- Tablas ---------- */
+
+.table-responsive {
+    background-color: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.tabla-admin {
+    --bs-table-color: var(--ink);
+    --bs-table-bg: transparent;
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--ink);
+    font-size: clamp(0.8rem, 1.15vw, 0.92rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.tabla-admin thead th {
+    padding: 0.7rem clamp(0.4rem, 0.9vw, 0.8rem);
+    background-color: var(--cream);
+    color: var(--ink-soft);
+    font-size: clamp(0.64rem, 0.9vw, 0.72rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+}
+
+.tabla-admin thead th:first-child { border-top-left-radius: calc(var(--radius-md) - 1px); }
+.tabla-admin thead th:last-child  { border-top-right-radius: calc(var(--radius-md) - 1px); }
+
+.tabla-admin tbody td {
+    padding: 0.7rem clamp(0.4rem, 0.9vw, 0.8rem);
+    background-color: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+/* Evita que la fecha se parta en dos líneas */
+#tbody-asistencias td:first-child { white-space: nowrap; overflow-wrap: normal; }
+
+/* Botones de acción en fila */
+.tabla-admin td .d-inline-flex {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.4rem !important;
+}
+.tabla-admin td .btn { white-space: nowrap; }
+
+.tabla-admin tbody tr:last-child td { border-bottom: 0; }
+
+@media (hover: hover) {
+    .tabla-admin tbody tr:hover td { background-color: var(--hover-tint); }
+}
+
+.tabla-admin .fw-bold,
+.tabla-admin .fw-semibold { font-weight: 600 !important; }
+
+.tabla-admin td.text-muted,
+.tabla-admin td .text-muted { color: var(--ink-soft) !important; }
+
+/* Insignias de horas y estados */
+.badge-hora,
+.badge-ausente {
+    display: inline-block;
+    min-width: clamp(3.4rem, 5.5vw, 4.4rem);
+    padding: 0.36rem clamp(0.4rem, 0.7vw, 0.65rem);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-size: clamp(0.7rem, 0.95vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.badge-hora {
+    background-color: var(--ok-bg);
+    color: var(--ok-ink);
+}
+
+.badge-hora.vacio {
+    background-color: transparent;
+    border-color: var(--line);
+    color: var(--ink-faint);
+    font-weight: 500;
+}
+
+.badge-ausente {
+    background-color: var(--warn-bg);
+    border-color: rgba(216, 163, 168, .6);
+    color: var(--ink);
+}
+
+/* Estados vacíos o de carga en tablas */
+.tabla-admin td.text-muted.text-center {
+    padding-block: 1.75rem;
+    white-space: normal;
+}
+
+/* ---------- Modal: Corregir asistencia ---------- */
+
+.error-sheet.correccion-sheet {
+    max-width: 440px;
+    padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.reloj-correccion-wrap {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 0.85rem;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 26px -14px rgba(143, 78, 90, 0.4);
+}
+
+.correccion-sheet .form-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+}
+
+.correccion-sheet .input-puesto {
+    padding: 0.5rem 1rem;
+    font-size: 0.95rem;
+}
+
+.correccion-sheet .btn-guardar-correccion {
+    min-width: 185px;
+    max-width: 220px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+/* Aviso de éxito dentro del modal de notificación */
+.error-sheet.aviso-ok .error-icon-wrap {
+    background: linear-gradient(135deg, #B9D3A8 0%, #7FA36C 100%);
+    box-shadow: 0 14px 26px -10px rgba(95, 134, 80, 0.5);
+}
+
+/* ---------- Acciones inferiores ---------- */
+
+.admin-acciones {
+    margin-top: 1rem;
+}
