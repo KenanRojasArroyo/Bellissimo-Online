@@ -3,6 +3,8 @@ montarMasterAdmin({ vistaActiva: "ausencias", basePath: "." });
 
 import { db } from "../../js/firebase-config.js";
 import { escaparHtml, obtenerFechaHoy, requerirAdmin } from "./admin-guard.js";
+import { inicializarComboCustom, sincronizarCombo } from "./combo-custom.js";
+import { inicializarFechaCustom, sincronizarFecha } from "./fecha-custom.js";
 import {
     collection,
     doc,
@@ -381,13 +383,16 @@ function abrirModalNuevaAusencia({ uid = "", fecha = "" } = {}) {
     if (selectAusenciaEmpleado) {
         selectAusenciaEmpleado.disabled = false;
         selectAusenciaEmpleado.value = uid || "";
+        sincronizarCombo(selectAusenciaEmpleado);
     }
     if (inputAusenciaFecha) {
         inputAusenciaFecha.disabled = false;
         inputAusenciaFecha.value = fecha || fechaConsultaDia?.value || obtenerFechaHoy();
+        sincronizarFecha(inputAusenciaFecha);
     }
     if (inputAusenciaFechaFin) {
         inputAusenciaFechaFin.value = "";
+        sincronizarFecha(inputAusenciaFechaFin);
     }
     if (grupoFechaInicio) {
         grupoFechaInicio.classList.remove("col-12");
@@ -395,7 +400,10 @@ function abrirModalNuevaAusencia({ uid = "", fecha = "" } = {}) {
     }
     grupoFechaFin?.classList.remove("d-none");
 
-    if (selectAusenciaTipo) selectAusenciaTipo.value = "falta";
+    if (selectAusenciaTipo) {
+        selectAusenciaTipo.value = "falta";
+        sincronizarCombo(selectAusenciaTipo);
+    }
     if (checkAusenciaJustificada) checkAusenciaJustificada.checked = false;
     if (inputAusenciaMotivo) inputAusenciaMotivo.value = "";
 
@@ -419,10 +427,12 @@ function abrirModalEditarAusencia(ausencia) {
         }
         selectAusenciaEmpleado.value = ausencia.uid || "";
         selectAusenciaEmpleado.disabled = true;
+        sincronizarCombo(selectAusenciaEmpleado);
     }
     if (inputAusenciaFecha) {
         inputAusenciaFecha.value = ausencia.fecha || "";
         inputAusenciaFecha.disabled = true;
+        sincronizarFecha(inputAusenciaFecha);
     }
     if (grupoFechaInicio) {
         grupoFechaInicio.classList.remove("col-6");
@@ -430,7 +440,10 @@ function abrirModalEditarAusencia(ausencia) {
     }
     grupoFechaFin?.classList.add("d-none");
 
-    if (selectAusenciaTipo) selectAusenciaTipo.value = ausencia.tipo || "falta";
+    if (selectAusenciaTipo) {
+        selectAusenciaTipo.value = ausencia.tipo || "falta";
+        sincronizarCombo(selectAusenciaTipo);
+    }
     if (checkAusenciaJustificada) checkAusenciaJustificada.checked = Boolean(ausencia.justificada);
     if (inputAusenciaMotivo) inputAusenciaMotivo.value = ausencia.motivo || "";
 
@@ -585,17 +598,41 @@ filtroDesde?.addEventListener("change", () => cargarAusencias());
 filtroHasta?.addEventListener("change", () => cargarAusencias());
 
 btnLimpiar?.addEventListener("click", async () => {
-    if (filtroEmpleado) filtroEmpleado.value = "";
-    if (filtroTipo) filtroTipo.value = "";
-    if (filtroDesde) filtroDesde.value = "";
-    if (filtroHasta) filtroHasta.value = "";
+    if (filtroEmpleado) {
+        filtroEmpleado.value = "";
+        sincronizarCombo(filtroEmpleado);
+    }
+    if (filtroTipo) {
+        filtroTipo.value = "";
+        sincronizarCombo(filtroTipo);
+    }
+    if (filtroDesde) {
+        filtroDesde.value = "";
+        sincronizarFecha(filtroDesde);
+    }
+    if (filtroHasta) {
+        filtroHasta.value = "";
+        sincronizarFecha(filtroHasta);
+    }
     await cargarAusencias();
 });
+
+inicializarComboCustom(filtroEmpleado);
+inicializarComboCustom(filtroTipo);
+inicializarComboCustom(selectAusenciaEmpleado, { compact: true });
+inicializarComboCustom(selectAusenciaTipo, { compact: true });
+
+inicializarFechaCustom(fechaConsultaDia, { allowClear: false });
+inicializarFechaCustom(filtroDesde);
+inicializarFechaCustom(filtroHasta);
+inicializarFechaCustom(inputAusenciaFecha, { compact: true, allowClear: false });
+inicializarFechaCustom(inputAusenciaFechaFin, { compact: true });
 
 requerirAdmin(async (admin) => {
     adminActual = admin;
     if (fechaConsultaDia) {
         fechaConsultaDia.value = obtenerFechaHoy();
+        sincronizarFecha(fechaConsultaDia);
     }
 
     await cargarEmpleados();

@@ -3,6 +3,8 @@ montarMasterAdmin({ vistaActiva: "asistencias", basePath: "." });
 
 import { db } from "../../js/firebase-config.js";
 import { escaparHtml, formatearHora, requerirAdmin } from "./admin-guard.js";
+import { inicializarComboCustom, sincronizarCombo } from "./combo-custom.js";
+import { inicializarFechaCustom, sincronizarFecha } from "./fecha-custom.js";
 import {
     collection,
     doc,
@@ -345,12 +347,25 @@ filtroHasta?.addEventListener("change", async () => {
 
 // Limpiar filtros y recargar automáticamente
 btnLimpiar?.addEventListener("click", async () => {
-    if (filtroEmpleado) filtroEmpleado.value = "";
-    if (filtroDesde) filtroDesde.value = "";
-    if (filtroHasta) filtroHasta.value = "";
+    if (filtroEmpleado) {
+        filtroEmpleado.value = "";
+        sincronizarCombo(filtroEmpleado);
+    }
+    if (filtroDesde) {
+        filtroDesde.value = "";
+        sincronizarFecha(filtroDesde);
+    }
+    if (filtroHasta) {
+        filtroHasta.value = "";
+        sincronizarFecha(filtroHasta);
+    }
 
     await cargarAsistencias();
 });
+
+inicializarComboCustom(filtroEmpleado);
+inicializarFechaCustom(filtroDesde);
+inicializarFechaCustom(filtroHasta);
 
 requerirAdmin(async (admin) => {
     adminActual = admin;
