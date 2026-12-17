@@ -182,23 +182,15 @@ body.app-viewport {
     background-color: transparent;
 }
 
-/* Estilo limpio transparente con borde suave y hover rosa visible */
+/* Estilo limpio blanco sin cambio de hover (Google, Ir al checador, Administracion y Cerrar sesion) */
 .btn-registrar-principal,
+.btn-registrar-principal:hover,
 .btn-registrar-principal:focus-visible,
 .btn-registrar-principal:active {
     color: var(--ink) !important;
-    background-color: rgba(255, 253, 251, 0.78) !important;
+    background-color: #FFFFFF !important;
     border: 1px solid rgba(74, 61, 64, 0.28) !important;
     box-shadow: none !important;
-}
-
-@media (hover: hover) {
-    .btn-registrar-principal:hover {
-        color: var(--ink) !important;
-        background-color: var(--blush) !important;
-        border-color: var(--rose-deep) !important;
-        box-shadow: 0 8px 18px -12px rgba(166, 104, 112, 0.45) !important;
-    }
 }
 
 .btn-registrar-principal::before {
