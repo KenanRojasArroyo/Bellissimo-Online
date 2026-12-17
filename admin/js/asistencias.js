@@ -2,13 +2,14 @@ import { montarMasterAdmin } from "./admin-layout.js";
 montarMasterAdmin({ vistaActiva: "asistencias", basePath: "." });
 
 import { db } from "../../js/firebase-config.js";
-import { escaparHtml, requerirAdmin } from "./admin-guard.js";
+import { escaparHtml, formatearHora, requerirAdmin } from "./admin-guard.js";
 import {
     collection,
     doc,
     getDocs,
     updateDoc,
     deleteDoc,
+    deleteField,
     query,
     where,
     Timestamp
@@ -72,10 +73,7 @@ function formatearBadgeHora(timestamp) {
     if (!timestamp || typeof timestamp.toDate !== "function") {
         return `<span class="badge-hora vacio">--:--</span>`;
     }
-    const hora = timestamp.toDate().toLocaleTimeString("es-MX", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+    const hora = formatearHora(timestamp.toDate());
     return `<span class="badge-hora">${escaparHtml(hora)}</span>`;
 }
 
@@ -88,10 +86,10 @@ function timestampAInputTime(timestamp) {
 }
 
 function inputTimeATimestamp(fechaStr, horaStr) {
-    if (!fechaStr || !horaStr) return null;
+    if (!fechaStr || !horaStr) return deleteField();
     const [anio, mes, dia] = fechaStr.split("-").map(Number);
     const [horas, minutos] = horaStr.split(":").map(Number);
-    if ([anio, mes, dia, horas, minutos].some(Number.isNaN)) return null;
+    if ([anio, mes, dia, horas, minutos].some(Number.isNaN)) return deleteField();
     const fechaLocal = new Date(anio, mes - 1, dia, horas, minutos, 0, 0);
     return Timestamp.fromDate(fechaLocal);
 }
@@ -99,27 +97,25 @@ function inputTimeATimestamp(fechaStr, horaStr) {
 async function cargarComboEmpleados() {
     try {
         const snap = await getDocs(collection(db, "empleados"));
-        const opciones = [`<option value="">Todos los empleados</option>`];
-        const menuItems = [
-            `<li><button type="button" class="dropdown-item active" data-value="">Todos los empleados</button></li>`
-        ];
+        const empleados = [];
 
         snap.forEach((docSnap) => {
             const emp = docSnap.data();
-            const nombre = emp.nombre || emp.correo || docSnap.id;
-            opciones.push(`<option value="${escaparHtml(docSnap.id)}">${escaparHtml(nombre)}</option>`);
-            menuItems.push(
-                `<li><button type="button" class="dropdown-item" data-value="${escaparHtml(docSnap.id)}">${escaparHtml(nombre)}</button></li>`
-            );
+            empleados.push({
+                id: docSnap.id,
+                nombre: emp.nombre || emp.correo || docSnap.id
+            });
+        });
+
+        empleados.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+        const opciones = [`<option value="">Todos los empleados</option>`];
+        empleados.forEach((emp) => {
+            opciones.push(`<option value="${escaparHtml(emp.id)}">${escaparHtml(emp.nombre)}</option>`);
         });
 
         if (filtroEmpleado) {
             filtroEmpleado.innerHTML = opciones.join("");
-        }
-
-        const menuEmpleados = document.getElementById("menu-empleados");
-        if (menuEmpleados) {
-            menuEmpleados.innerHTML = menuItems.join("");
         }
     } catch (error) {
         console.error("Error al cargar empleados para filtro:", error);
@@ -347,49 +343,11 @@ filtroHasta?.addEventListener("change", async () => {
     await cargarAsistencias();
 });
 
-document.getElementById("menu-empleados")?.addEventListener("click", async (e) => {
-    const item = e.target.closest("[data-value]");
-    if (!item || !filtroEmpleado) return;
-    filtroEmpleado.value = item.dataset.value || "";
-    const textoEmpleadoSel = document.getElementById("texto-empleado-seleccionado");
-    if (textoEmpleadoSel) {
-        textoEmpleadoSel.textContent = item.textContent.trim() || "Todos los empleados";
-    }
-    document.querySelectorAll("#menu-empleados .dropdown-item").forEach((el) => {
-        el.classList.toggle("active", (el.dataset.value || "") === filtroEmpleado.value);
-    });
-    await cargarAsistencias();
-});
-
-document.querySelectorAll(".fecha-picker-dropdown").forEach((picker) => {
-    picker.addEventListener("click", () => {
-        setTimeout(async () => {
-            await cargarAsistencias();
-        }, 0);
-    });
-});
-
 // Limpiar filtros y recargar automáticamente
 btnLimpiar?.addEventListener("click", async () => {
     if (filtroEmpleado) filtroEmpleado.value = "";
     if (filtroDesde) filtroDesde.value = "";
     if (filtroHasta) filtroHasta.value = "";
-
-    const textoEmpleadoSel = document.getElementById("texto-empleado-seleccionado");
-    if (textoEmpleadoSel) {
-        textoEmpleadoSel.textContent = "Todos los empleados";
-    }
-    document.querySelectorAll("#menu-empleados .dropdown-item").forEach((item) => {
-        item.classList.toggle("active", (item.dataset.value || "") === "");
-    });
-
-    document.querySelectorAll(".fecha-picker-dropdown").forEach((picker) => {
-        const targetId = picker.dataset.pickerTarget;
-        const textoFecha = picker.querySelector(".texto-fecha-picker");
-        if (textoFecha && (targetId === "filtro-desde" || targetId === "filtro-hasta")) {
-            textoFecha.textContent = "dd/mm/aaaa";
-        }
-    });
 
     await cargarAsistencias();
 });

@@ -28,6 +28,15 @@ function obtenerPrimerNombre(nombreCompleto, correo = "") {
     return "Admin";
 }
 
+export function formatearHora(fecha = new Date()) {
+    const d = fecha instanceof Date ? fecha : new Date(fecha);
+    const horas24 = d.getHours();
+    const periodo = horas24 >= 12 ? "pm" : "am";
+    const horas12 = String(horas24 % 12 || 12).padStart(2, "0");
+    const minutos = String(d.getMinutes()).padStart(2, "0");
+    return `${horas12}:${minutos} ${periodo}`;
+}
+
 export function iniciarRelojYFecha() {
     const fechaEl = document.getElementById("fecha-actual");
     const relojEl = document.getElementById("reloj-vivo");
@@ -38,11 +47,7 @@ export function iniciarRelojYFecha() {
 
     const actualizarHora = () => {
         if (relojEl) {
-            relojEl.textContent = new Date().toLocaleTimeString("es-MX", {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            });
+            relojEl.textContent = formatearHora(new Date());
         }
     };
 

@@ -1,5 +1,5 @@
 import { db } from "../../js/firebase-config.js";
-import { requerirAdmin, obtenerFechaHoy, escaparHtml } from "./admin-guard.js";
+import { requerirAdmin, obtenerFechaHoy, escaparHtml, formatearHora as formatearHoraCorta } from "./admin-guard.js";
 import {
     collection,
     doc,
@@ -251,10 +251,7 @@ function formatearHora(timestamp) {
     if (!timestamp) {
         return `<span class="badge badge-hora vacio">--:--</span>`;
     }
-    const hora = timestamp.toDate().toLocaleTimeString("es-MX", {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
+    const hora = formatearHoraCorta(timestamp.toDate());
     return `<span class="badge badge-hora">${hora}</span>`;
 }
 

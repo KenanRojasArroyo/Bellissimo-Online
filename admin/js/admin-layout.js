@@ -46,7 +46,7 @@ export function montarMasterAdmin({ vistaActiva = "asistencias", basePath = "." 
                     </nav>
 
                     <div class="text-center admin-reloj">
-                        <div id="reloj-vivo" class="reloj-header fw-bold lh-1">--:--:--</div>
+                        <div id="reloj-vivo" class="reloj-header lh-1">--:--</div>
                         <div id="fecha-actual" class="fecha-header text-muted mt-1"></div>
                     </div>
                 </div>

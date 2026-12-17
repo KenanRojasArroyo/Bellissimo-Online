@@ -28,16 +28,24 @@ let datosEmpleado = null;
 let pasoSiguiente = null;
 let ultimaAccionFallida = null;
 
+function formatearHoraCorta(fecha = new Date()) {
+    const d = fecha instanceof Date ? fecha : new Date(fecha);
+    const horas24 = d.getHours();
+    const periodo = horas24 >= 12 ? "pm" : "am";
+    const horas12 = String(horas24 % 12 || 12).padStart(2, "0");
+    const minutos = String(d.getMinutes()).padStart(2, "0");
+    return `${horas12}:${minutos} ${periodo}`;
+}
+
 // Reloj en vivo
-setInterval(() => {
+function actualizarRelojVivo() {
     const reloj = document.getElementById("reloj-vivo");
     if (reloj) {
-        reloj.textContent = new Date().toLocaleTimeString("es-MX", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+        reloj.textContent = formatearHoraCorta(new Date());
     }
-}, 1000);
+}
+actualizarRelojVivo();
+setInterval(actualizarRelojVivo, 1000);
 
 function obtenerFechaHoy() {
     const hoy = new Date();
@@ -51,14 +59,11 @@ function pintarBadgeHora(elementoId, timestamp) {
     const el = document.getElementById(elementoId);
     if (!timestamp) {
         el.textContent = "Pendiente";
-        el.className = "badge bg-light text-secondary border";
+        el.className = "badge badge-registro-pendiente";
     } else {
-        const hora = timestamp.toDate().toLocaleTimeString("es-MX", {
-            hour: "2-digit",
-            minute: "2-digit"
-        });
+        const hora = formatearHoraCorta(timestamp.toDate());
         el.textContent = hora;
-        el.className = "badge bg-success text-white";
+        el.className = "badge badge-registro-ok";
     }
 }
 
