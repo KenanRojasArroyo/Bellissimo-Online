@@ -2,7 +2,7 @@ import { auth } from "./firebase-config.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const btnGoogle = document.getElementById("btn-google");
-const alertaLogin = document.getElementById("alerta-login");
+const alertaLogin = document.getElementById("login-error");
 
 // Si ya hay sesion activa, redirigir directo a registros
 onAuthStateChanged(auth, (user) => {
