@@ -189,25 +189,16 @@ onAuthStateChanged(auth, async (user) => {
 async function cargarDatosYEstadoDelDia() {
     try {
         const fechaHoy = obtenerFechaHoy();
-        document.getElementById("fecha-actual").textContent = fechaHoy;
+        document.getElementById("fecha-actual").textContent = obtenerFechaVisual();
 
         const empRef = doc(db, "empleados", usuarioActual.uid);
         const empSnap = await getDoc(empRef);
 
         if (!empSnap.exists()) {
-            const correoNormalizado = usuarioActual.email.toLowerCase();
-            const autSnap = await getDoc(doc(db, "autorizados", correoNormalizado));
-
-            if (!autSnap.exists()) {
-                await signOut(auth);
-                mostrarAlerta("Tu correo no está autorizado. Solicita acceso al administrador.");
-                return;
-            }
-
             datosEmpleado = {
                 nombre: usuarioActual.displayName || usuarioActual.email,
-                correo: correoNormalizado,
-                puesto: autSnap.data().puesto || "Por asignar",
+                correo: usuarioActual.email.toLowerCase(),
+                puesto: "Por asignar",
                 rol: "empleado",
                 activo: true
             };
@@ -244,11 +235,7 @@ async function cargarDatosYEstadoDelDia() {
             btnRegistrar.classList.add("btn-secondary");
         }
     } catch (error) {
-        mostrarAlerta(
-            "No se pudieron cargar tus datos del turno. Verifica tu conexión.",
-            "danger",
-            () => cargarDatosYEstadoDelDia()
-        );
+        console.error("Error al cargar datos del turno:", error);
     }
 }
 
@@ -317,4 +304,22 @@ function obtenerPrimerNombre(nombreCompleto = "") {
     const limpio = nombreCompleto.trim();
     if (!limpio) return "Usuario";
     return limpio.split(/\s+/)[0];
+}
+
+const MESES_CORTOS_ES = [
+    "ene", "feb", "mar", "abr", "may", "jun",
+    "jul", "ago", "sep", "oct", "nov", "dic"
+];
+
+function obtenerFechaVisual(fecha = new Date()) {
+    const dia = fecha.getDate();
+    const mes = MESES_CORTOS_ES[fecha.getMonth()];
+    const anio = fecha.getFullYear();
+    return `${dia} ${mes}, ${anio}`;
+}
+
+// Actualiza el anio del footer automaticamente
+const anioFooter = document.getElementById("anio-footer");
+if (anioFooter) {
+    anioFooter.textContent = new Date().getFullYear();
 }
