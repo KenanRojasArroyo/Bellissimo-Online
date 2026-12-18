@@ -42,7 +42,7 @@ export function iniciarRelojYFecha() {
     const relojEl = document.getElementById("reloj-vivo");
 
     if (fechaEl) {
-        fechaEl.textContent = obtenerFechaHoy();
+        fechaEl.textContent = obtenerFechaVisual();
     }
 
     const actualizarHora = () => {
@@ -99,4 +99,16 @@ export function requerirAdmin(onAutorizado) {
             window.location.replace("../registros.html");
         }
     });
+}
+
+const MESES_CORTOS_ES = [
+    "ene", "feb", "mar", "abr", "may", "jun",
+    "jul", "ago", "sep", "oct", "nov", "dic"
+];
+
+export function obtenerFechaVisual(fecha = new Date()) {
+    const dia = fecha.getDate();
+    const mes = MESES_CORTOS_ES[fecha.getMonth()];
+    const anio = fecha.getFullYear();
+    return `${dia} ${mes}, ${anio}`;
 }

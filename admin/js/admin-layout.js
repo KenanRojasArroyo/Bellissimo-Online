@@ -55,9 +55,10 @@ export function montarMasterAdmin({ vistaActiva = "asistencias", basePath = "." 
     }
 
     if (footerSlot) {
+        const anioActual = new Date().getFullYear();
         footerSlot.innerHTML = `
             <footer class="text-center text-muted app-footer mt-4">
-                &copy; 2027 Bellissimo Florería
+                &copy; ${anioActual} Bellissimo Florería
             </footer>
 
             <div class="admin-acciones d-flex flex-wrap align-items-center justify-content-center gap-2">
