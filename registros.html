@@ -14,7 +14,7 @@
 
 <body class="app-viewport">
 
-    <main class="main-wrapper">
+    <main class="main-wrapper flex-column">
         <div class="card card-registros shadow border-0 overflow-hidden">
 
             <!-- Header integrado dentro de la tarjeta -->
@@ -57,20 +57,20 @@
                 </ul>
 
                 <!-- Boton principal dinamico -->
-                <button id="btn-registrar" class="btn btn-lg w-100 py-3 fw-bold shadow-sm mt-2 mb-2" disabled>
+                <button id="btn-registrar" class="btn btn-lg w-100 py-3 fw-bold shadow-sm" disabled>
                     Cargando estado...
                 </button>
-
-                <!-- Acciones inferiores -->
-                <div class="d-flex justify-content-between align-items-center gap-2 mt-3">
-                    <a id="link-admin" href="/admin/asistencias.html" class="btn btn-sm btn-registrar-principal d-none">
-                        Ir a administración
-                    </a>
-                    <button id="btn-logout" type="button" class="btn btn-sm btn-registrar-principal ms-auto">
-                        Cerrar sesión
-                    </button>
-                </div>
             </div>
+        </div>
+
+        <!-- Acciones secundarias fuera de la tarjeta -->
+        <div class="acciones-externas d-flex justify-content-between align-items-center gap-2 mt-3">
+            <a id="link-admin" href="/admin/asistencias.html" class="btn btn-sm btn-registrar-principal py-2 px-3 d-none">
+                Administración
+            </a>
+            <button id="btn-logout" type="button" class="btn btn-sm btn-registrar-principal py-2 px-3 ms-auto">
+                Cerrar sesión
+            </button>
         </div>
     </main>
 

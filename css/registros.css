@@ -64,3 +64,9 @@
     color: var(--ok-ink) !important;
     border: 1px solid rgba(63, 82, 56, 0.18) !important;
 }
+
+/* Acciones secundarias fuera de la tarjeta */
+.acciones-externas {
+    width: 92%;
+    max-width: 420px;
+}
