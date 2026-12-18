@@ -4,6 +4,12 @@ import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https:/
 const btnGoogle = document.getElementById("btn-google");
 const alertaLogin = document.getElementById("login-error");
 
+// Actualiza el anio del footer automaticamente
+const anioFooter = document.getElementById("anio-footer");
+if (anioFooter) {
+    anioFooter.textContent = new Date().getFullYear();
+}
+
 // Si ya hay sesion activa, redirigir directo a registros
 onAuthStateChanged(auth, (user) => {
     if (user) {
