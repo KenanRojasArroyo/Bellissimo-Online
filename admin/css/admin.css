@@ -1,5 +1,22 @@
 :root {
     --admin-max: 1280px;
+    --field-border: rgba(143, 78, 90, .32);
+    --field-ring: 0 0 0 3px rgba(216, 163, 168, .38);
+    --ink-faint: #85696F;
+    --ink-ghost: #BFA8AD;
+    --hover-tint: rgba(246, 205, 210, .28);
+    --surface-inset: rgba(250, 242, 233, .75);
+    --ok-bg: #DCE8D2;
+    --ok-ink: #3F5238;
+    --warn-bg: #FBE6E8;
+    --danger: #A8404F;
+    --rose-deep: #A66870;
+    --warn-amber-bg: #FBF1DF;
+    --warn-amber-ink: #7C5821;
+    --info-rose-bg: #F9E9EC;
+    --info-rose-ink: #8F4E5A;
+    --neutral-pill-bg: #F2ECE9;
+    --neutral-pill-ink: #5E5053;
 }
 
 /* ---------- Estructura ---------- */
@@ -42,6 +59,96 @@
 #master-header {
     overflow: visible;
     background: transparent;
+}
+
+/* Barra superior */
+.admin-full-wrapper > header.card {
+    background-color: var(--cream);
+}
+
+.admin-card-header {
+    padding: 0.85rem 1.25rem;
+    background-color: var(--cream);
+    border-bottom: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "marca nav reloj";
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.admin-marca { grid-area: marca; min-width: 0; }
+.admin-reloj { grid-area: reloj; }
+.admin-nav   { grid-area: nav; }
+
+.logo-header {
+    height: 42px;
+    width: auto;
+}
+
+.reloj-header {
+    font-size: clamp(1rem, 1.9vw, 1.3rem);
+    color: var(--ink);
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fecha-header {
+    font-size: 0.78rem;
+}
+
+/* ---------- Navegación por secciones ---------- */
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.25rem;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.admin-nav-btn,
+.admin-nav-btn:hover,
+.admin-nav-btn:focus-visible {
+    flex: 0 0 auto;
+    color: var(--ink) !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.4rem clamp(0.45rem, 1.3vw, 0.9rem);
+    font-weight: 500;
+    font-size: clamp(0.74rem, 1.1vw, 0.85rem);
+    white-space: nowrap;
+}
+
+.admin-nav-btn::before {
+    display: none !important;
+}
+
+@media (hover: hover) {
+    .admin-nav-btn:not(.active):hover {
+        background-color: var(--hover-tint) !important;
+    }
+}
+
+.admin-nav-btn:focus-visible {
+    outline: 2px solid var(--rose-deeper);
+    outline-offset: 1px;
+}
+
+.admin-nav-btn.active,
+a.admin-nav-btn.active,
+a.admin-nav-btn.active:hover,
+a.admin-nav-btn.active:focus-visible,
+.admin-nav-btn.active:hover,
+.admin-nav-btn.active:focus-visible {
+    color: #FFF8F2 !important;
+    background-color: var(--ink) !important;
+    font-weight: 600;
 }
 
 /* ---------- Paneles y encabezados de vista ---------- */
@@ -195,13 +302,13 @@
 
 @media (hover: hover) {
     .btn-accion-icono:hover {
-        background-color: var(--hover-tint);
-        color: var(--ink);
+        background-color: rgba(0, 0, 0, 0.08);
+        color: #343A40;
     }
 
     .btn-accion-icono.peligro:hover {
-        background-color: var(--warn-bg);
-        color: var(--danger);
+        background-color: rgba(220, 53, 69, 0.16);
+        color: #C92A3E;
     }
 }
 
@@ -521,6 +628,46 @@
 }
 
 .cal-accion-btn:hover { background-color: var(--blush); }
+
+/* ---------- Dropdown de empleados ---------- */
+
+.filtro-empleado-dropdown {
+    position: relative;
+}
+
+.menu-empleados-custom {
+    margin-top: 0.35rem !important;
+    padding: 0.35rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background-color: #FFFDFB;
+    box-shadow: 0 16px 34px -14px rgba(143, 78, 90, 0.35);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.menu-empleados-custom .dropdown-item {
+    padding: 0.5rem 0.85rem;
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-empleados-custom .dropdown-item:hover,
+.menu-empleados-custom .dropdown-item:focus {
+    background-color: var(--blush);
+    color: var(--ink);
+}
+
+.menu-empleados-custom .dropdown-item.active,
+.menu-empleados-custom .dropdown-item:active {
+    background-color: var(--ink);
+    color: #FFF8F2;
+    font-weight: 600;
+}
 
 /* ---------- Combo box propio (5-7 opciones visibles) ---------- */
 
@@ -893,10 +1040,102 @@
     white-space: normal;
 }
 
-/* ---------- Ajuste exclusivo del modal de corrección ---------- */
+/* ---------- Paginación ---------- */
+
+.paginacion-cuadrada {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-block: 2px;
+    scrollbar-width: none;
+}
+
+.paginacion-cuadrada::-webkit-scrollbar {
+    display: none;
+}
+
+.paginacion-cuadrada .page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: #FFFFFF;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+    .paginacion-cuadrada .page-btn:hover:not(:disabled):not(.active) {
+        background-color: var(--blush);
+        border-color: rgba(166, 104, 112, 0.35);
+        color: var(--ink);
+    }
+}
+
+.paginacion-cuadrada .page-btn.active {
+    background-color: var(--rose-deep);
+    border-color: var(--rose-deep);
+    color: #FFFDFB;
+    font-weight: 600;
+    box-shadow: 0 6px 14px -6px rgba(166, 95, 107, 0.55);
+}
+
+.paginacion-cuadrada .page-btn.nav-arrow {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 0.9rem;
+}
+
+.paginacion-cuadrada .page-btn.nav-arrow:disabled {
+    color: var(--ink-ghost);
+    cursor: default;
+}
+
+.paginacion-cuadrada .page-ellipsis {
+    min-width: 28px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+    user-select: none;
+}
+
+/* ---------- Modal: Corregir asistencia ---------- */
 
 .error-sheet.correccion-sheet {
     max-width: 420px;
+    padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.reloj-correccion-wrap {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 0.85rem;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 26px -14px rgba(143, 78, 90, 0.4);
 }
 
 .correccion-sheet .form-label {
@@ -911,8 +1150,155 @@
     font-size: 0.95rem;
 }
 
+.correccion-sheet .btn-guardar-correccion {
+    min-width: 185px;
+    max-width: 220px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+}
+
+/* Aviso de éxito dentro del modal de notificación */
+.error-sheet.aviso-ok .error-icon-wrap {
+    background: linear-gradient(135deg, #B9D3A8 0%, #7FA36C 100%);
+    box-shadow: 0 14px 26px -10px rgba(95, 134, 80, 0.5);
+}
+
 /* ---------- Acciones inferiores ---------- */
 
 .admin-acciones {
     margin-top: 1rem;
+}
+
+/* ---------- Filtros en una sola fila (Asistencias) ---------- */
+
+.filtro-item-empleado {
+    width: 300px;
+    max-width: 100%;
+}
+
+.filtro-item-fecha {
+    width: 155px;
+}
+
+#form-filtros-asistencia .combo-custom-btn,
+#form-filtros-asistencia .fecha-custom-btn,
+#form-filtros-asistencia .select-filtro-admin,
+#form-filtros-asistencia .input-fecha-admin,
+#form-filtros-asistencia .btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 1.2 !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+@media (max-width: 767.98px) {
+    #form-filtros-asistencia,
+    .filtro-item-empleado,
+    .filtro-item-fecha {
+        width: 100%;
+    }
+}
+
+/* ---------- Combo editable integrado ---------- */
+
+.combo-custom-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 36px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--field-border);
+    border-radius: 999px;
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.combo-custom-control:hover {
+    border-color: rgba(166, 104, 112, 0.55);
+}
+
+.combo-custom.is-open .combo-custom-control,
+.combo-custom-control:focus-within {
+    border-color: var(--rose-deep);
+    box-shadow: var(--field-ring);
+}
+
+.combo-custom-input {
+    width: 100%;
+    height: 100%;
+    padding: 0 2.2rem 0 1rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+    outline: none;
+    text-overflow: ellipsis;
+}
+
+.combo-custom-input::placeholder {
+    color: var(--ink-faint);
+    font-weight: 400;
+}
+
+.combo-custom-toggle {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.combo-custom-opcion {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.combo-custom-opcion.is-highlighted {
+    background-color: var(--blush);
+    color: var(--ink);
+}
+
+.combo-custom-opcion.is-selected,
+.combo-custom-opcion.is-selected:hover,
+.combo-custom-opcion.is-selected:focus-visible,
+.combo-custom-opcion.is-selected.is-highlighted {
+    background-color: var(--rose-deep) !important;
+    color: #FFFDFB !important;
+    font-weight: 600;
+}
+
+.combo-custom-opcion.is-selected .combo-custom-check {
+    color: #FFFDFB;
+}
+
+.combo-custom-vacio {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+#form-filtros-asistencia .combo-custom-menu {
+    min-width: 100%;
+    width: max-content;
+    max-width: min(380px, 90vw);
+    max-height: 230px;
+    overflow-y: auto;
 }
