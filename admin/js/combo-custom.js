@@ -1,196 +1,273 @@
+function normalizarTexto(texto) {
+    return (texto || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
 const instanciasCombo = new WeakMap();
 
-function cerrarTodosLosCombos(excepto = null) {
-    document.querySelectorAll(".combo-custom.is-open").forEach((wrapper) => {
-        if (wrapper === excepto) return;
-        wrapper.classList.remove("is-open");
-        const btn = wrapper.querySelector(".combo-custom-btn");
-        btn?.setAttribute("aria-expanded", "false");
-    });
-}
-
-function cerrarCalendariosAbiertos() {
-    document.querySelectorAll(".fecha-picker-dropdown.is-open").forEach((cal) => {
-        cal.classList.remove("is-open", "align-right");
-        cal.querySelector(".fecha-custom-btn")?.setAttribute("aria-expanded", "false");
-    });
-}
-
-document.addEventListener("click", (e) => {
-    if (!e.target.closest(".combo-custom")) {
-        cerrarTodosLosCombos();
-    }
-});
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        const abierto = document.querySelector(".combo-custom.is-open");
-        if (abierto) {
-            cerrarTodosLosCombos();
-            abierto.querySelector(".combo-custom-btn")?.focus();
-        }
-    }
-});
-
-export function sincronizarCombo(selectEl) {
-    const inst = instanciasCombo.get(selectEl);
-    inst?.sincronizar();
-}
-
-export function inicializarComboCustom(selectEl, { compact = false } = {}) {
-    if (!selectEl || instanciasCombo.has(selectEl)) {
-        return instanciasCombo.get(selectEl);
-    }
+export function inicializarComboCustom(selectEl) {
+    if (!selectEl || instanciasCombo.has(selectEl)) return;
 
     const wrapper = document.createElement("div");
-    wrapper.className = compact ? "combo-custom combo-custom-compact" : "combo-custom";
+    wrapper.className = "combo-custom";
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "combo-custom-btn";
-    btn.setAttribute("aria-haspopup", "listbox");
-    btn.setAttribute("aria-expanded", "false");
+    selectEl.parentNode.insertBefore(wrapper, selectEl);
+    wrapper.appendChild(selectEl);
+    selectEl.classList.add("combo-native-hidden");
+    selectEl.setAttribute("tabindex", "-1");
 
-    const labelSpan = document.createElement("span");
-    labelSpan.className = "combo-custom-texto";
+    const control = document.createElement("div");
+    control.className = "combo-custom-control";
 
-    const chevron = document.createElement("i");
-    chevron.className = "bi bi-chevron-down combo-custom-chevron";
-    chevron.setAttribute("aria-hidden", "true");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "combo-custom-input";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-expanded", "false");
 
-    btn.appendChild(labelSpan);
-    btn.appendChild(chevron);
+    const btnChevron = document.createElement("button");
+    btnChevron.type = "button";
+    btnChevron.className = "combo-custom-toggle";
+    btnChevron.tabIndex = -1;
+    btnChevron.setAttribute("aria-label", "Mostrar opciones");
+    btnChevron.innerHTML = `<i class="bi bi-chevron-down combo-custom-chevron" aria-hidden="true"></i>`;
+
+    control.appendChild(input);
+    control.appendChild(btnChevron);
 
     const menu = document.createElement("ul");
     menu.className = "combo-custom-menu";
     menu.setAttribute("role", "listbox");
 
-    selectEl.parentNode.insertBefore(wrapper, selectEl);
-    wrapper.appendChild(selectEl);
-    wrapper.appendChild(btn);
+    wrapper.appendChild(control);
     wrapper.appendChild(menu);
 
-    selectEl.classList.add("combo-native-hidden");
-    selectEl.tabIndex = -1;
-    selectEl.setAttribute("aria-hidden", "true");
+    let indiceActivo = -1;
 
-    function abrirMenu() {
-        if (selectEl.disabled) return;
-        cerrarTodosLosCombos(wrapper);
-        cerrarCalendariosAbiertos();
-        wrapper.classList.add("is-open");
-        btn.setAttribute("aria-expanded", "true");
-
-        const activo = menu.querySelector(".combo-custom-opcion.is-selected");
-        activo?.scrollIntoView({ block: "nearest" });
+    function obtenerEtiquetaPorDefecto() {
+        const optDefecto = Array.from(selectEl.options).find((o) => o.value === "");
+        return optDefecto ? optDefecto.textContent.trim() : "Todos los empleados";
     }
 
-    function cerrarMenu() {
-        wrapper.classList.remove("is-open");
-        btn.setAttribute("aria-expanded", "false");
+    function obtenerEtiquetaSeleccionada() {
+        const opt = selectEl.options[selectEl.selectedIndex];
+        return opt ? opt.textContent.trim() : obtenerEtiquetaPorDefecto();
     }
 
-    function sincronizar() {
-        const opcionSeleccionada = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
-        labelSpan.textContent = opcionSeleccionada ? opcionSeleccionada.textContent : "";
-        btn.disabled = selectEl.disabled;
-        wrapper.classList.toggle("is-disabled", selectEl.disabled);
+    function sincronizarInputConSeleccion() {
+        input.value = obtenerEtiquetaSeleccionada();
+        input.placeholder = obtenerEtiquetaPorDefecto();
+        const deshabilitado = selectEl.disabled;
+        wrapper.classList.toggle("is-disabled", deshabilitado);
+        input.disabled = deshabilitado;
+        btnChevron.disabled = deshabilitado;
+    }
 
+    function renderizarOpciones(filtro = "") {
+        const consulta = normalizarTexto(filtro);
         const valorActual = selectEl.value;
-        menu.querySelectorAll(".combo-custom-opcion").forEach((itemBtn) => {
-            const esActivo = itemBtn.dataset.value === valorActual;
-            itemBtn.classList.toggle("is-selected", esActivo);
-            itemBtn.setAttribute("aria-selected", String(esActivo));
-        });
-    }
+        const opciones = Array.from(selectEl.options);
 
-    function reconstruirOpciones() {
         menu.innerHTML = "";
+        indiceActivo = -1;
 
-        Array.from(selectEl.options).forEach((opt) => {
+        let coincidencias = 0;
+
+        opciones.forEach((opt) => {
+            const etiqueta = opt.textContent.trim();
+            if (consulta && !normalizarTexto(etiqueta).includes(consulta)) return;
+
+            coincidencias++;
+            const esSeleccionada = opt.value === valorActual;
+
             const li = document.createElement("li");
-            li.setAttribute("role", "presentation");
-
             const itemBtn = document.createElement("button");
             itemBtn.type = "button";
             itemBtn.className = "combo-custom-opcion";
+            if (esSeleccionada) itemBtn.classList.add("is-selected");
             itemBtn.setAttribute("role", "option");
+            itemBtn.setAttribute("aria-selected", String(esSeleccionada));
             itemBtn.dataset.value = opt.value;
 
-            const textoItem = document.createElement("span");
-            textoItem.className = "combo-custom-opcion-texto";
-            textoItem.textContent = opt.textContent;
+            const spanTexto = document.createElement("span");
+            spanTexto.className = "combo-custom-opcion-texto";
+            spanTexto.textContent = etiqueta;
 
-            itemBtn.appendChild(textoItem);
+            itemBtn.appendChild(spanTexto);
 
-            itemBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (selectEl.value !== opt.value) {
-                    selectEl.value = opt.value;
-                    selectEl.dispatchEvent(new Event("change", { bubbles: true }));
-                }
-                sincronizar();
-                cerrarMenu();
-                btn.focus();
+            if (esSeleccionada) {
+                const check = document.createElement("i");
+                check.className = "bi bi-check2 combo-custom-check";
+                check.setAttribute("aria-hidden", "true");
+                itemBtn.appendChild(check);
+            }
+
+            itemBtn.addEventListener("mousedown", (e) => {
+                // Evita que el input pierda el foco antes de seleccionar
+                e.preventDefault();
             });
 
-            itemBtn.addEventListener("keydown", (e) => {
-                const opciones = Array.from(menu.querySelectorAll(".combo-custom-opcion"));
-                const idx = opciones.indexOf(itemBtn);
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    opciones[(idx + 1) % opciones.length]?.focus();
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    opciones[(idx - 1 + opciones.length) % opciones.length]?.focus();
-                } else if (e.key === "Home") {
-                    e.preventDefault();
-                    opciones[0]?.focus();
-                } else if (e.key === "End") {
-                    e.preventDefault();
-                    opciones[opciones.length - 1]?.focus();
-                }
+            itemBtn.addEventListener("click", () => {
+                seleccionarValor(opt.value);
             });
 
             li.appendChild(itemBtn);
             menu.appendChild(li);
         });
 
-        sincronizar();
+        if (coincidencias === 0) {
+            const liVacio = document.createElement("li");
+            liVacio.className = "combo-custom-vacio";
+            liVacio.textContent = "Sin resultados";
+            menu.appendChild(liVacio);
+        }
     }
 
-    btn.addEventListener("click", (e) => {
+    function seleccionarValor(nuevoValor) {
+        const cambio = selectEl.value !== nuevoValor;
+        selectEl.value = nuevoValor;
+        sincronizarInputConSeleccion();
+        cerrarMenu();
+        if (cambio) {
+            selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+    }
+
+    function actualizarResalteTeclado(items) {
+        items.forEach((el, i) => {
+            el.classList.toggle("is-highlighted", i === indiceActivo);
+        });
+        if (indiceActivo >= 0 && items[indiceActivo]) {
+            items[indiceActivo].scrollIntoView({ block: "nearest" });
+        }
+    }
+
+    function abrirMenu(mostrarTodo = true) {
+        if (selectEl.disabled) return;
+        document.querySelectorAll(".combo-custom.is-open").forEach((otro) => {
+            if (otro !== wrapper) {
+                otro.classList.remove("is-open");
+                otro.querySelector(".combo-custom-input")?.setAttribute("aria-expanded", "false");
+            }
+        });
+        renderizarOpciones(mostrarTodo ? "" : input.value);
+        wrapper.classList.add("is-open");
+        input.setAttribute("aria-expanded", "true");
+    }
+
+    function cerrarMenu() {
+        wrapper.classList.remove("is-open");
+        input.setAttribute("aria-expanded", "false");
+        indiceActivo = -1;
+    }
+
+    // Al hacer focus, selecciona todo el texto para escribir directo encima
+    input.addEventListener("focus", () => {
+        if (selectEl.disabled) return;
+        abrirMenu(true);
+        requestAnimationFrame(() => input.select());
+    });
+
+    input.addEventListener("click", () => {
+        if (!wrapper.classList.contains("is-open")) {
+            abrirMenu(true);
+            requestAnimationFrame(() => input.select());
+        }
+    });
+
+    // Filtra con cada tecla pulsada
+    input.addEventListener("input", () => {
+        if (!wrapper.classList.contains("is-open")) {
+            wrapper.classList.add("is-open");
+            input.setAttribute("aria-expanded", "true");
+        }
+        renderizarOpciones(input.value);
+    });
+
+    // Navegacion con flechas, Enter y Escape
+    input.addEventListener("keydown", (e) => {
+        const items = Array.from(menu.querySelectorAll(".combo-custom-opcion"));
+
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            if (!wrapper.classList.contains("is-open")) abrirMenu(true);
+            if (items.length) {
+                indiceActivo = (indiceActivo + 1) % items.length;
+                actualizarResalteTeclado(items);
+            }
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            if (items.length) {
+                indiceActivo = (indiceActivo - 1 + items.length) % items.length;
+                actualizarResalteTeclado(items);
+            }
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (indiceActivo >= 0 && items[indiceActivo]) {
+                items[indiceActivo].click();
+            } else if (items.length > 0) {
+                items[0].click();
+            }
+        } else if (e.key === "Escape") {
+            sincronizarInputConSeleccion();
+            cerrarMenu();
+            input.blur();
+        }
+    });
+
+    // Si el usuario borra el texto y sale, vuelve a "Todos los empleados"
+    input.addEventListener("blur", () => {
+        setTimeout(() => {
+            if (wrapper.contains(document.activeElement)) return;
+            const textoLimpio = input.value.trim();
+            if (textoLimpio === "") {
+                seleccionarValor("");
+            } else {
+                sincronizarInputConSeleccion();
+                cerrarMenu();
+            }
+        }, 120);
+    });
+
+    btnChevron.addEventListener("click", (e) => {
         e.stopPropagation();
         if (wrapper.classList.contains("is-open")) {
             cerrarMenu();
+            sincronizarInputConSeleccion();
         } else {
-            abrirMenu();
+            input.focus();
         }
     });
 
-    btn.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-            e.preventDefault();
-            abrirMenu();
-            const opciones = Array.from(menu.querySelectorAll(".combo-custom-opcion"));
-            const seleccionado = menu.querySelector(".combo-custom-opcion.is-selected");
-            (seleccionado || opciones[0])?.focus();
+    document.addEventListener("click", (e) => {
+        if (!wrapper.contains(e.target)) {
+            sincronizarInputConSeleccion();
+            cerrarMenu();
         }
-    });
-
-    selectEl.addEventListener("change", sincronizar);
-    selectEl.addEventListener("focus", () => {
-        if (!selectEl.disabled) btn.focus();
     });
 
     const observer = new MutationObserver(() => {
-        reconstruirOpciones();
+        sincronizarInputConSeleccion();
+        if (wrapper.classList.contains("is-open")) {
+            renderizarOpciones("");
+        }
     });
-    observer.observe(selectEl, { childList: true, attributes: true, attributeFilter: ["disabled"] });
+    observer.observe(selectEl, { childList: true, subtree: true, attributes: true });
 
-    reconstruirOpciones();
+    instanciasCombo.set(selectEl, { sincronizarInputConSeleccion, renderizarOpciones, cerrarMenu });
+    sincronizarInputConSeleccion();
+}
 
-    const api = { sincronizar, reconstruirOpciones };
-    instanciasCombo.set(selectEl, api);
-    return api;
+export function sincronizarCombo(selectEl) {
+    const inst = instanciasCombo.get(selectEl);
+    if (!inst) return;
+    inst.sincronizarInputConSeleccion();
+    inst.renderizarOpciones("");
 }
