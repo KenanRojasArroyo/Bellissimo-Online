@@ -46,9 +46,10 @@ const btnCerrarError = document.getElementById("btn-cerrar-error");
 
 const paginacionWrap = document.getElementById("paginacion-asistencias");
 const controlesPaginacion = document.getElementById("controles-paginacion");
+const selectorRegistrosPorPagina = document.getElementById("registros-por-pagina");
 
 let paginaActual = 1;
-const registrosPorPagina = 6;
+let registrosPorPagina = 6;
 let adminActual = null;
 let registrosActuales = [];
 let registroEnEdicion = null;
@@ -482,3 +483,19 @@ requerirAdmin(async (admin) => {
     await cargarComboEmpleados();
     await cargarAsistencias();
 });
+
+// Cambiar cantidad de registros por pagina
+selectorRegistrosPorPagina?.addEventListener("change", () => {
+    const cantidadSeleccionada = Number(selectorRegistrosPorPagina.value);
+
+    if (![6, 10, 15, 20, 50].includes(cantidadSeleccionada)) return;
+
+    registrosPorPagina = cantidadSeleccionada;
+    paginaActual = 1;
+
+    renderizarAsistencias(registrosActuales);
+});
+
+if (selectorRegistrosPorPagina) {
+    selectorRegistrosPorPagina.value = String(registrosPorPagina);
+}
