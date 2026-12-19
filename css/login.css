@@ -4,7 +4,7 @@
 }
 
 .card-login .card-body {
-    padding: 1.5rem 1.35rem !important;
+    padding: 1.5rem 1.35rem;
 }
 
 .logo-login {
@@ -14,5 +14,4 @@
 
 .btn-google-ancho {
     width: 100%;
-    min-width: auto;
 }

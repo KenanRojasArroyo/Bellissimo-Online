@@ -1,21 +1,5 @@
 :root {
     --admin-max: 1280px;
-    --field-border: rgba(74, 61, 64, .22);
-    --field-ring: 0 0 0 3px rgba(216, 163, 168, .35);
-    --ink-faint: #847679;
-    --ink-ghost: #BDB0B3;
-    --hover-tint: rgba(246, 205, 210, .42);
-    --surface-inset: rgba(250, 242, 233, .75);
-    --ok-bg: #DCE8D2;
-    --ok-ink: #3F5238;
-    --warn-bg: #FCEBEC;
-    --warn-amber-bg: #F9ECD2;
-    --warn-amber-ink: #7C5821;
-    --info-rose-bg: #F7E4E7;
-    --info-rose-ink: #7A474E;
-    --neutral-pill-bg: #F1ECEA;
-    --neutral-pill-ink: #574B4E;
-    --danger: #C2545E;
 }
 
 /* ---------- Estructura ---------- */
@@ -25,7 +9,8 @@
     max-width: var(--admin-max);
     min-height: 100vh;
     margin-inline: auto;
-    padding-top: 0 !important;
+    padding-top: 1.5rem;
+    padding-bottom: 0;
     display: flex;
     flex-direction: column;
 }
@@ -34,97 +19,29 @@
     flex: 0 0 auto;
 }
 
-.admin-full-wrapper > .app-footer {
-    margin-top: auto !important;
-    padding-top: 1rem;
-}
-
-/* Barra superior */
-.admin-full-wrapper > header.card {
-    background-color: var(--cream);
-}
-
-.admin-card-header {
-    padding: 0.85rem 1.25rem;
-    background-color: var(--cream);
-    border-bottom: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-areas: "marca nav reloj";
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.admin-marca { grid-area: marca; min-width: 0; }
-.admin-reloj { grid-area: reloj; }
-.admin-nav   { grid-area: nav; }
-
-.logo-header {
-    height: 42px;
-    width: auto;
-}
-
-.reloj-header {
-    font-size: clamp(1rem, 1.9vw, 1.25rem);
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: 0.4px;
-    font-variant-numeric: tabular-nums;
-}
-
-.fecha-header {
-    font-size: 0.78rem;
-}
-
-/* ---------- Navegación por secciones ---------- */
-
-.admin-nav {
+#master-footer {
+    flex: 1 0 auto;
     display: flex;
-    align-items: center;
-    justify-self: center;
-    gap: 0.15rem;
-    min-width: 0;
-    padding: 0.25rem;
-    background-color: rgba(255, 255, 255, 0.72);
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.admin-nav-btn,
-.admin-nav-btn:hover,
-.admin-nav-btn:focus-visible {
-    flex: 0 0 auto;
-    color: var(--ink) !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0.4rem clamp(0.45rem, 1.3vw, 0.9rem);
-    font-weight: 500;
-    font-size: clamp(0.74rem, 1.1vw, 0.85rem);
-    white-space: nowrap;
+#master-footer > .app-footer {
+    margin-top: 1rem;
+    padding: 0.5rem 0;
 }
 
-.admin-nav-btn::before {
-    display: none !important;
+.vista-panel {
+    --bs-card-border-radius: 1rem;
+    --bs-card-inner-border-radius: 1rem;
+    position: relative;
+    z-index: 2;
+    overflow: visible;
 }
 
-@media (hover: hover) {
-    .admin-nav-btn:not(.active):hover {
-        background-color: var(--hover-tint) !important;
-    }
-}
-
-.admin-nav-btn:focus-visible {
-    outline: 2px solid var(--rose-deep);
-    outline-offset: 1px;
-}
-
-.admin-nav-btn.active,
-.admin-nav-btn.active:hover,
-.admin-nav-btn.active:focus-visible {
-    color: #FFFDFB !important;
-    background-color: var(--rose-deep) !important;
-    font-weight: 600;
+#master-header {
+    overflow: visible;
+    background: transparent;
 }
 
 /* ---------- Paneles y encabezados de vista ---------- */
@@ -203,16 +120,13 @@
 
 .btn-admin-sec {
     --vino-contorno: #8F4E5A;
-    --fill: var(--vino-contorno);
     background-color: rgba(143, 78, 90, 0.06);
     color: var(--vino-contorno);
     border: 1px solid var(--vino-contorno);
 }
 
-/* Botón Eliminar: tono coral-terracota marcado y relleno suave al pasar el cursor */
 .btn-admin-peligro {
     --rojo-accion: #B8434E;
-    --fill: var(--rojo-accion);
     color: var(--rojo-accion) !important;
     background-color: rgba(184, 67, 78, 0.08) !important;
     border: 1px solid rgba(184, 67, 78, 0.65) !important;
@@ -222,6 +136,7 @@
     .btn-admin-sec:hover,
     .btn-admin-sec:hover span {
         color: #FFFDFB;
+        background-color: var(--vino-contorno);
         border-color: var(--vino-contorno);
     }
     .btn-admin-peligro:hover {
@@ -234,6 +149,7 @@
 .btn-admin-sec:active,
 .btn-admin-sec:focus-visible {
     color: #FFFDFB;
+    background-color: var(--vino-contorno);
     border-color: var(--vino-contorno);
 }
 
@@ -256,44 +172,42 @@
     border-color: var(--rojo-accion) !important;
 }
 
-/* Botones para modal de confirmación de eliminación */
-.btn-cancelar-vino,
-.btn-cancelar-vino:focus-visible,
-.btn-cancelar-vino:active {
-    color: var(--ink) !important;
-    background-color: transparent !important;
-    border: 1px solid rgba(74, 61, 64, .28) !important;
-    box-shadow: none !important;
+/* Botones de accion compactos en tabla */
+.btn-accion-icono {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
-.btn-cancelar-vino::before,
-.btn-eliminar-rojo::before {
-    display: none !important;
-}
-
-@media (hover: hover) {
-    .btn-cancelar-vino:hover {
-        color: var(--ink) !important;
-        background-color: var(--blush) !important;
-        border-color: var(--rose-deep) !important;
-    }
-}
-
-.btn-eliminar-rojo,
-.btn-eliminar-rojo:focus-visible,
-.btn-eliminar-rojo:active {
-    color: #FFFDFB !important;
-    background-color: var(--danger) !important;
-    border: 1px solid var(--danger) !important;
-    box-shadow: 0 10px 20px -12px rgba(194, 84, 94, .6) !important;
+.btn-accion-icono:active {
+    transform: scale(0.92);
 }
 
 @media (hover: hover) {
-    .btn-eliminar-rojo:hover {
-        color: #FFFDFB !important;
-        background-color: #A8404A !important;
-        border-color: #A8404A !important;
+    .btn-accion-icono:hover {
+        background-color: var(--hover-tint);
+        color: var(--ink);
     }
+
+    .btn-accion-icono.peligro:hover {
+        background-color: var(--warn-bg);
+        color: var(--danger);
+    }
+}
+
+.btn-accion-icono:focus-visible {
+    outline: 2px solid var(--rose-deep);
+    outline-offset: 1px;
 }
 
 /* ---------- Campos: filtros, selectores y formularios ---------- */
@@ -608,44 +522,6 @@
 
 .cal-accion-btn:hover { background-color: var(--blush); }
 
-/* ---------- Dropdown de empleados ---------- */
-
-.filtro-empleado-dropdown { position: relative; }
-
-.menu-empleados-custom {
-    margin-top: 0.35rem !important;
-    padding: 0.35rem;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background-color: #FFFDFB;
-    box-shadow: 0 16px 34px -14px rgba(47, 38, 40, 0.25);
-    max-height: 260px;
-    overflow-y: auto;
-}
-
-.menu-empleados-custom .dropdown-item {
-    padding: 0.5rem 0.85rem;
-    border-radius: 10px;
-    background-color: transparent;
-    color: var(--ink);
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.menu-empleados-custom .dropdown-item:hover,
-.menu-empleados-custom .dropdown-item:focus {
-    background-color: var(--blush);
-    color: var(--ink);
-}
-
-.menu-empleados-custom .dropdown-item.active,
-.menu-empleados-custom .dropdown-item:active {
-    background-color: var(--ink);
-    color: #FFF8F2;
-    font-weight: 600;
-}
-
 /* ---------- Combo box propio (5-7 opciones visibles) ---------- */
 
 .combo-custom {
@@ -739,7 +615,6 @@
     border: 1px solid var(--line);
     background-color: #FFFDFB;
     box-shadow: 0 18px 36px -14px rgba(74, 61, 64, 0.26);
-    /* 6 opciones visibles (~38px c/u + padding), dentro del rango UX 5-7 */
     max-height: min(244px, 38vh);
     overflow-y: auto;
     display: none;
@@ -753,37 +628,16 @@
 }
 
 @keyframes combo-pop {
-    from {
-        opacity: 0;
-        transform: translateY(-4px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-.combo-custom-menu::-webkit-scrollbar {
-    width: 6px;
-}
+.combo-custom-menu::-webkit-scrollbar { width: 6px; }
+.combo-custom-menu::-webkit-scrollbar-track { background: transparent; margin-block: 6px; }
+.combo-custom-menu::-webkit-scrollbar-thumb { background-color: var(--beige); border-radius: 999px; }
+.combo-custom-menu::-webkit-scrollbar-thumb:hover { background-color: var(--rose); }
 
-.combo-custom-menu::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: 6px;
-}
-
-.combo-custom-menu::-webkit-scrollbar-thumb {
-    background-color: var(--beige);
-    border-radius: 999px;
-}
-
-.combo-custom-menu::-webkit-scrollbar-thumb:hover {
-    background-color: var(--rose);
-}
-
-.combo-custom-menu li + li {
-    margin-top: 2px;
-}
+.combo-custom-menu li + li { margin-top: 2px; }
 
 .combo-custom-opcion {
     width: 100%;
@@ -867,18 +721,19 @@
     overflow-wrap: anywhere;
 }
 
-/* Evita que la fecha se parta en dos líneas */
 #tbody-asistencias td:first-child,
-#tbody-ausencias td:first-child { white-space: nowrap; overflow-wrap: normal; }
+#tbody-ausencias td:first-child {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
 
-/* Botones de acción en fila */
 .tabla-admin td .d-inline-flex {
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.4rem !important;
 }
-.tabla-admin td .btn { white-space: nowrap; }
 
+.tabla-admin td .btn { white-space: nowrap; }
 .tabla-admin tbody tr:last-child td { border-bottom: 0; }
 
 @media (hover: hover) {
@@ -968,20 +823,9 @@
     flex-shrink: 0;
 }
 
-.kpi-icon-rose {
-    background-color: var(--info-rose-bg);
-    color: var(--rose-deep);
-}
-
-.kpi-icon-amber {
-    background-color: var(--warn-amber-bg);
-    color: var(--warn-amber-ink);
-}
-
-.kpi-icon-sage {
-    background-color: var(--ok-bg);
-    color: var(--ok-ink);
-}
+.kpi-icon-rose  { background-color: var(--info-rose-bg);  color: var(--rose-deep); }
+.kpi-icon-amber { background-color: var(--warn-amber-bg); color: var(--warn-amber-ink); }
+.kpi-icon-sage  { background-color: var(--ok-bg);         color: var(--ok-ink); }
 
 .ausencia-subpanel {
     padding: 1rem 1.1rem;
@@ -1031,15 +875,8 @@
     color: var(--neutral-pill-ink);
 }
 
-.badge-justificada {
-    background-color: var(--ok-bg);
-    color: var(--ok-ink);
-}
-
-.badge-sin-justificar {
-    background-color: var(--warn-amber-bg);
-    color: var(--warn-amber-ink);
-}
+.badge-justificada     { background-color: var(--ok-bg);         color: var(--ok-ink); }
+.badge-sin-justificar  { background-color: var(--warn-amber-bg); color: var(--warn-amber-ink); }
 
 .form-check-input:checked {
     background-color: var(--rose-deep);
@@ -1051,31 +888,15 @@
     box-shadow: var(--field-ring);
 }
 
-/* Estados vacíos o de carga en tablas */
 .tabla-admin td.text-muted.text-center {
     padding-block: 1.75rem;
     white-space: normal;
 }
 
-/* ---------- Modal: Corregir asistencia ---------- */
+/* ---------- Ajuste exclusivo del modal de corrección ---------- */
 
 .error-sheet.correccion-sheet {
-    max-width: 440px;
-    padding: 1.75rem 1.5rem 1.5rem;
-}
-
-.reloj-correccion-wrap {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 0.85rem;
-    border-radius: 22px;
-    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 100%);
-    border: 1px solid var(--line);
-    color: var(--rose-deep);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 14px 26px -14px rgba(47, 38, 40, 0.25);
+    max-width: 420px;
 }
 
 .correccion-sheet .form-label {
@@ -1088,19 +909,6 @@
 .correccion-sheet .input-puesto {
     padding: 0.5rem 1rem;
     font-size: 0.95rem;
-}
-
-.correccion-sheet .btn-guardar-correccion {
-    min-width: 185px;
-    max-width: 220px;
-    padding-top: 0.65rem;
-    padding-bottom: 0.65rem;
-}
-
-/* Aviso de éxito dentro del modal de notificación */
-.error-sheet.aviso-ok .error-icon-wrap {
-    background: linear-gradient(135deg, #B9D3A8 0%, #7FA36C 100%);
-    box-shadow: 0 14px 26px -10px rgba(95, 134, 80, 0.5);
 }
 
 /* ---------- Acciones inferiores ---------- */

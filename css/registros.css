@@ -4,34 +4,14 @@
 }
 
 .card-registros .card-body {
-    padding: 1.25rem 1.35rem !important;
+    padding: 1.25rem 1.35rem;
 }
 
-/* Header integrado dentro de la tarjeta */
-.registros-card-header {
-    padding: 0.85rem 1.25rem;
-    background-color: var(--cream);
-    border-bottom: 1px solid var(--line);
+.acciones-externas {
+    width: 92%;
+    max-width: 420px;
 }
 
-.logo-header {
-    height: 42px;
-    width: auto;
-}
-
-.reloj-header {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--ink);
-    letter-spacing: 0.5px;
-    font-variant-numeric: tabular-nums;
-}
-
-.fecha-header {
-    font-size: 0.78rem;
-}
-
-/* Lista de registros del dia */
 .lista-registros {
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -54,19 +34,11 @@
 }
 
 .badge-registro-pendiente {
-    background-color: var(--cream) !important;
-    color: var(--ink-soft) !important;
-    border: 1px solid var(--line) !important;
+    background-color: var(--cream);
+    color: var(--ink-soft);
 }
 
 .badge-registro-ok {
-    background-color: var(--ok-bg) !important;
-    color: var(--ok-ink) !important;
-    border: 1px solid rgba(63, 82, 56, 0.18) !important;
-}
-
-/* Acciones secundarias fuera de la tarjeta */
-.acciones-externas {
-    width: 92%;
-    max-width: 420px;
+    background-color: var(--ok-bg);
+    color: var(--ok-ink);
 }
