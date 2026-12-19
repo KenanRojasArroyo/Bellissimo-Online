@@ -17,11 +17,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const TIPOS_AUSENCIA = {
-    falta:       { etiqueta: "Falta",           clase: "badge-tipo-falta",       justificadaDefault: false },
-    permiso:     { etiqueta: "Permiso",         clase: "badge-tipo-permiso",     justificadaDefault: true },
-    incapacidad: { etiqueta: "Incapacidad",     clase: "badge-tipo-incapacidad", justificadaDefault: true },
-    vacaciones:  { etiqueta: "Vacaciones",      clase: "badge-tipo-vacaciones",  justificadaDefault: true },
-    descanso:    { etiqueta: "Día de descanso", clase: "badge-tipo-descanso",    justificadaDefault: true }
+    falta: { etiqueta: "Falta", clase: "badge-tipo-falta", justificadaDefault: false },
+    permiso: { etiqueta: "Permiso", clase: "badge-tipo-permiso", justificadaDefault: true },
+    incapacidad: { etiqueta: "Incapacidad", clase: "badge-tipo-incapacidad", justificadaDefault: true },
+    vacaciones: { etiqueta: "Vacaciones", clase: "badge-tipo-vacaciones", justificadaDefault: true },
+    descanso: { etiqueta: "Día de descanso", clase: "badge-tipo-descanso", justificadaDefault: true }
 };
 
 const MAX_DIAS_RANGO = 31;
@@ -85,7 +85,10 @@ function mostrarAlerta(texto, accionReintentar = null, tipo = "error") {
     if (!modalError || !textoEstado) return;
     const esOk = tipo === "ok";
     const sheet = modalError.querySelector(".error-sheet");
-    const icon = modalError.querySelector(".error-exclamation");
+    const icon = modalError.querySelector(".modal-icono-moderno i");
+    if (icon) {
+        icon.className = esOk ? "bi bi-check-circle" : "bi bi-exclamation-circle";
+    }
     sheet?.classList.toggle("aviso-ok", esOk);
     if (icon) icon.textContent = esOk ? "\u2713" : "!";
 
