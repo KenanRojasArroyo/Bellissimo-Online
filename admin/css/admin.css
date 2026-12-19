@@ -1302,3 +1302,22 @@ a.admin-nav-btn.active:focus-visible,
     max-height: 230px;
     overflow-y: auto;
 }
+
+/* Selector de registros por pagina */
+.selector-paginacion {
+    width: 75px;
+    min-width: 75px;
+    min-height: 36px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.85rem;
+}
+
+.paginacion-registros {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
