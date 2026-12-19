@@ -14,14 +14,15 @@
 
 <body>
 
-    <div class="container-fluid px-3 px-md-4 pt-0 pb-3 admin-full-wrapper">
-
-        <!-- Contenedor de Master Header -->
-        <div id="master-header"></div>
+    <div class="container-fluid px-3 px-md-4 admin-full-wrapper">
 
         <!-- Contenido principal: Asistencias -->
         <main class="admin-main">
             <section class="card shadow border-0 vista-panel">
+
+                <!-- Header integrado dentro de la tarjeta -->
+                <div id="master-header"></div>
+
                 <div class="card-body p-3 p-md-4">
 
                     <div class="admin-vista-head">
@@ -89,18 +90,19 @@
     <!-- Modal para corregir horarios -->
     <div id="modal-corregir" class="error-overlay d-none" role="dialog" aria-modal="true"
         aria-labelledby="titulo-corregir">
-        <div class="error-sheet correccion-sheet text-start">
-            <button id="btn-cerrar-corregir" type="button" class="btn-cerrar-sheet" aria-label="Cerrar">&times;</button>
+        <div class="error-sheet modal-moderno correccion-sheet">
+            <button id="btn-cerrar-corregir" type="button" class="btn-close btn-cerrar-moderno"
+                aria-label="Cerrar"></button>
 
-            <div class="reloj-correccion-wrap" aria-hidden="true">
-                <i class="bi bi-clock fs-2"></i>
+            <div class="modal-icono-moderno icono-rose" aria-hidden="true">
+                <i class="bi bi-clock"></i>
             </div>
 
-            <h6 id="titulo-corregir" class="fw-bold mb-1 text-center">Corregir asistencia</h6>
-            <div id="subtitulo-corregir" class="small text-muted mb-3 text-center"></div>
+            <h6 id="titulo-corregir" class="modal-titulo-moderno mb-1">Corregir asistencia</h6>
+            <p id="subtitulo-corregir" class="modal-fecha-moderna mb-4"></p>
 
-            <form id="form-corregir">
-                <div class="row g-2 mb-3">
+            <form id="form-corregir" class="text-start">
+                <div class="row g-3 mb-4">
                     <div class="col-6">
                         <label for="hora-corregir-entrada" class="form-label small fw-bold mb-1">Entrada</label>
                         <input type="time" id="hora-corregir-entrada" class="form-control form-control-sm input-puesto">
@@ -120,46 +122,54 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-lg w-100 py-2 fw-bold btn-registrar-color">
-                    Guardar corrección
-                </button>
+                <div class="d-flex gap-2">
+                    <button id="btn-cancelar-corregir" type="button"
+                        class="btn btn-lg w-50 py-2 fw-bold btn-registrar-principal">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-lg w-50 py-2 fw-bold btn-registrar-color">
+                        Guardar
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
     <!-- Modal de aviso / error -->
-    <div id="modal-error" class="error-overlay d-none" role="dialog" aria-modal="true">
-        <div class="error-sheet">
-            <button id="btn-cerrar-error" type="button" class="btn-cerrar-sheet" aria-label="Cerrar">&times;</button>
-            <div class="error-icon-wrap" aria-hidden="true">
-                <span class="error-exclamation">!</span>
+    <div id="modal-error" class="error-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="texto-estado">
+        <div class="error-sheet modal-moderno">
+            <button id="btn-cerrar-error" type="button" class="btn-close btn-cerrar-moderno"
+                aria-label="Cerrar"></button>
+
+            <div class="modal-icono-moderno icono-aviso" aria-hidden="true">
+                <i class="bi bi-exclamation-circle"></i>
             </div>
-            <p id="texto-estado" class="error-mensaje mb-4"></p>
-            <button id="btn-reintentar" type="button" class="btn btn-lg w-100 py-3 fw-bold btn-reintentar-sheet">
+
+            <p id="texto-estado" class="modal-texto-aviso mb-4"></p>
+
+            <button id="btn-reintentar" type="button" class="btn btn-lg w-100 py-2 fw-bold btn-reintentar-sheet">
                 Reintentar
             </button>
         </div>
     </div>
 
-    <!-- Modal propio para confirmar eliminacion -->
+    <!-- Modal para confirmar eliminacion -->
     <div id="modal-confirmar-eliminar" class="error-overlay d-none" role="dialog" aria-modal="true"
         aria-labelledby="titulo-confirmar-eliminar">
-        <div class="error-sheet">
-            <button id="btn-cerrar-confirmar-eliminar" type="button" class="btn-cerrar-sheet" aria-label="Cerrar">
-                &times;
-            </button>
+        <div class="error-sheet modal-moderno">
+            <button id="btn-cerrar-confirmar-eliminar" type="button" class="btn-close btn-cerrar-moderno"
+                aria-label="Cerrar"></button>
 
-            <div class="error-icon-wrap" aria-hidden="true">
-                <span class="error-exclamation">!</span>
+            <div class="modal-icono-moderno icono-peligro" aria-hidden="true">
+                <i class="bi bi-trash3"></i>
             </div>
 
-            <h6 id="titulo-confirmar-eliminar" class="fw-bold mb-1">Eliminar asistencia</h6>
-            <p id="texto-confirmar-eliminar" class="error-mensaje mb-4">
-                Deseas eliminar esta asistencia
-            </p>
+            <h6 id="titulo-confirmar-eliminar" class="modal-titulo-moderno mb-1">Eliminar asistencia</h6>
+            <p id="texto-confirmar-eliminar" class="modal-fecha-moderna mb-4"></p>
 
             <div class="d-flex gap-2">
-                <button id="btn-cancelar-eliminar" type="button" class="btn btn-lg w-50 py-2 fw-bold btn-cancelar-vino">
+                <button id="btn-cancelar-eliminar" type="button"
+                    class="btn btn-lg w-50 py-2 fw-bold btn-registrar-principal">
                     Cancelar
                 </button>
                 <button id="btn-confirmar-eliminar" type="button"
