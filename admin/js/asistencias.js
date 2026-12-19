@@ -44,6 +44,11 @@ const textoEstado = document.getElementById("texto-estado");
 const btnReintentar = document.getElementById("btn-reintentar");
 const btnCerrarError = document.getElementById("btn-cerrar-error");
 
+const paginacionWrap = document.getElementById("paginacion-asistencias");
+const controlesPaginacion = document.getElementById("controles-paginacion");
+
+let paginaActual = 1;
+const registrosPorPagina = 6;
 let adminActual = null;
 let registrosActuales = [];
 let registroEnEdicion = null;
@@ -228,6 +233,67 @@ btnConfirmarEliminar?.addEventListener("click", async () => {
     }
 });
 
+// Paginacion
+function obtenerRangoPaginas(actual, total) {
+    if (total <= 7) {
+        return Array.from({ length: total }, (_, i) => i + 1);
+    }
+    const paginas = [1];
+    if (actual > 3) paginas.push("...");
+
+    const inicio = Math.max(2, actual - 1);
+    const fin = Math.min(total - 1, actual + 1);
+    for (let i = inicio; i <= fin; i++) paginas.push(i);
+
+    if (actual < total - 2) paginas.push("...");
+    paginas.push(total);
+    return paginas;
+}
+
+function renderizarPaginacion(totalRegistros) {
+    if (!paginacionWrap || !controlesPaginacion) return;
+
+    const totalPaginas = Math.max(1, Math.ceil(totalRegistros / registrosPorPagina));
+    if (totalRegistros === 0) {
+        paginacionWrap.classList.add("d-none");
+        return;
+    }
+
+    paginacionWrap.classList.remove("d-none");
+    if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+    const paginas = obtenerRangoPaginas(paginaActual, totalPaginas);
+
+    controlesPaginacion.innerHTML = `
+        <li>
+            <button type="button" class="page-btn nav-arrow" data-pagina="${paginaActual - 1}"
+                    aria-label="Anterior" ${paginaActual === 1 ? "disabled" : ""}>
+                <i class="bi bi-chevron-left"></i>
+            </button>
+        </li>
+        ${paginas.map((p) => {
+            if (p === "...") {
+                return `<li><span class="page-ellipsis" aria-hidden="true">…</span></li>`;
+            }
+            const esActiva = p === paginaActual;
+            return `
+                <li>
+                    <button type="button" class="page-btn ${esActiva ? "active" : ""}"
+                            data-pagina="${p}" ${esActiva ? 'aria-current="page"' : ""}>
+                        ${p}
+                    </button>
+                </li>
+            `;
+        }).join("")}
+        <li>
+            <button type="button" class="page-btn nav-arrow" data-pagina="${paginaActual + 1}"
+                    aria-label="Siguiente" ${paginaActual === totalPaginas ? "disabled" : ""}>
+                <i class="bi bi-chevron-right"></i>
+            </button>
+        </li>
+    `;
+}
+
 function renderizarAsistencias(lista) {
     if (!tbodyAsistencias) return;
 
@@ -239,10 +305,17 @@ function renderizarAsistencias(lista) {
                 </td>
             </tr>
         `;
+        renderizarPaginacion(0);
         return;
     }
 
-    tbodyAsistencias.innerHTML = lista.map((reg) => `
+    const totalPaginas = Math.max(1, Math.ceil(lista.length / registrosPorPagina));
+    if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+
+    const inicio = (paginaActual - 1) * registrosPorPagina;
+    const paginaLista = lista.slice(inicio, inicio + registrosPorPagina);
+
+    tbodyAsistencias.innerHTML = paginaLista.map((reg) => `
         <tr>
             <td>${escaparHtml(formatearFechaCorta(reg.fecha))}</td>
             <td class="fw-bold">${escaparHtml(reg.nombre || "Sin nombre")}</td>
@@ -285,6 +358,8 @@ function renderizarAsistencias(lista) {
             if (reg) abrirModalConfirmarEliminar(reg);
         });
     });
+
+    renderizarPaginacion(lista.length);
 }
 
 async function cargarAsistencias() {
@@ -309,6 +384,7 @@ async function cargarAsistencias() {
                     </td>
                 </tr>
             `;
+            renderizarPaginacion(0);
             return;
         }
 
@@ -338,6 +414,7 @@ async function cargarAsistencias() {
                 <td colspan="8" class="text-center text-muted py-4">Error al cargar asistencias.</td>
             </tr>
         `;
+        renderizarPaginacion(0);
         mostrarAlerta("No se pudieron cargar las asistencias.", () => cargarAsistencias());
     }
 }
@@ -345,18 +422,22 @@ async function cargarAsistencias() {
 // Filtrado automatico al cambiar empleado o fechas
 formFiltros?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    paginaActual = 1;
     await cargarAsistencias();
 });
 
 filtroEmpleado?.addEventListener("change", async () => {
+    paginaActual = 1;
     await cargarAsistencias();
 });
 
 filtroDesde?.addEventListener("change", async () => {
+    paginaActual = 1;
     await cargarAsistencias();
 });
 
 filtroHasta?.addEventListener("change", async () => {
+    paginaActual = 1;
     await cargarAsistencias();
 });
 
@@ -375,7 +456,21 @@ btnLimpiar?.addEventListener("click", async () => {
         sincronizarFecha(filtroHasta);
     }
 
+    paginaActual = 1;
     await cargarAsistencias();
+});
+
+// Eventos de paginacion
+controlesPaginacion?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-pagina]");
+    if (!btn || btn.disabled) return;
+
+    const nuevaPagina = Number(btn.dataset.pagina);
+    const totalPaginas = Math.max(1, Math.ceil(registrosActuales.length / registrosPorPagina));
+    if (nuevaPagina < 1 || nuevaPagina > totalPaginas || nuevaPagina === paginaActual) return;
+
+    paginaActual = nuevaPagina;
+    renderizarAsistencias(registrosActuales);
 });
 
 inicializarComboCustom(filtroEmpleado);
