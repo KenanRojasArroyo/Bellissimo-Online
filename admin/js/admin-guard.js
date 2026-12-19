@@ -112,3 +112,11 @@ export function obtenerFechaVisual(fecha = new Date()) {
     const anio = fecha.getFullYear();
     return `${dia} ${mes}, ${anio}`;
 }
+
+export function formatearFechaCorta(isoStr) {
+    if (!isoStr || !isoStr.includes("-")) return isoStr || "--";
+    const [anio, mes, dia] = isoStr.split("-");
+    const idxMes = Number(mes) - 1;
+    if (idxMes < 0 || idxMes > 11) return isoStr;
+    return `${Number(dia)} ${MESES_CORTOS_ES[idxMes]}, ${anio}`;
+}
