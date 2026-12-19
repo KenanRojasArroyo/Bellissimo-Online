@@ -2,7 +2,7 @@ import { montarMasterAdmin } from "./admin-layout.js";
 montarMasterAdmin({ vistaActiva: "asistencias", basePath: "." });
 
 import { db } from "../../js/firebase-config.js";
-import { escaparHtml, formatearHora, requerirAdmin } from "./admin-guard.js";
+import { escaparHtml, formatearHora, formatearFechaCorta, requerirAdmin } from "./admin-guard.js";
 import { inicializarComboCustom, sincronizarCombo } from "./combo-custom.js";
 import { inicializarFechaCustom, sincronizarFecha } from "./fecha-custom.js";
 import {
@@ -28,9 +28,12 @@ const modalCorregir = document.getElementById("modal-corregir");
 const formCorregir = document.getElementById("form-corregir");
 const tituloCorregir = document.getElementById("titulo-corregir");
 const subtituloCorregir = document.getElementById("subtitulo-corregir");
+
 const btnCerrarCorregir = document.getElementById("btn-cerrar-corregir");
+const btnCancelarCorregir = document.getElementById("btn-cancelar-corregir");
 
 const modalConfirmarEliminar = document.getElementById("modal-confirmar-eliminar");
+const tituloConfirmarEliminar = document.getElementById("titulo-confirmar-eliminar");
 const textoConfirmarEliminar = document.getElementById("texto-confirmar-eliminar");
 const btnConfirmarEliminar = document.getElementById("btn-confirmar-eliminar");
 const btnCancelarEliminar = document.getElementById("btn-cancelar-eliminar");
@@ -124,14 +127,14 @@ async function cargarComboEmpleados() {
     }
 }
 
-// Modal de corrección
+// Modal de correccion
 function abrirModalCorregir(registro) {
     registroEnEdicion = registro;
     if (tituloCorregir) {
-        tituloCorregir.textContent = `Corregir asistencia — ${registro.nombre || "Empleado"}`;
+        tituloCorregir.textContent = `Corregir asistencia de ${registro.nombre || "empleado"}`;
     }
     if (subtituloCorregir) {
-        subtituloCorregir.textContent = `Fecha: ${registro.fecha || ""}`;
+        subtituloCorregir.textContent = formatearFechaCorta(registro.fecha);
     }
 
     const entradaEl = document.getElementById("hora-corregir-entrada");
@@ -153,6 +156,7 @@ function cerrarModalCorregir() {
 }
 
 btnCerrarCorregir?.addEventListener("click", cerrarModalCorregir);
+btnCancelarCorregir?.addEventListener("click", cerrarModalCorregir);
 modalCorregir?.addEventListener("click", (e) => {
     if (e.target === modalCorregir) cerrarModalCorregir();
 });
@@ -183,8 +187,11 @@ formCorregir?.addEventListener("submit", async (e) => {
 function abrirModalConfirmarEliminar(registro) {
     idRegistroPendienteEliminar = registro.id;
 
+    if (tituloConfirmarEliminar) {
+        tituloConfirmarEliminar.textContent = `Eliminar asistencia de ${registro.nombre || "empleado"}`;
+    }
     if (textoConfirmarEliminar) {
-        textoConfirmarEliminar.textContent = "Deseas eliminar esta asistencia";
+        textoConfirmarEliminar.textContent = formatearFechaCorta(registro.fecha);
     }
 
     modalConfirmarEliminar?.classList.remove("d-none");
@@ -237,7 +244,7 @@ function renderizarAsistencias(lista) {
 
     tbodyAsistencias.innerHTML = lista.map((reg) => `
         <tr>
-            <td>${escaparHtml(reg.fecha || "")}</td>
+            <td>${escaparHtml(formatearFechaCorta(reg.fecha))}</td>
             <td class="fw-bold">${escaparHtml(reg.nombre || "Sin nombre")}</td>
             <td class="text-center">${formatearBadgeHora(reg.entrada_turno)}</td>
             <td class="text-center">${formatearBadgeHora(reg.salida_comida)}</td>
@@ -246,11 +253,19 @@ function renderizarAsistencias(lista) {
             <td>${escaparHtml(reg.corregido_por || "-")}</td>
             <td class="text-center">
                 <div class="d-inline-flex justify-content-center gap-1">
-                    <button type="button" class="btn btn-sm btn-admin-sec btn-corregir-asist" data-id="${escaparHtml(reg.id)}">
-                        Corregir
+                    <button type="button"
+                            class="btn-accion-icono btn-corregir-asist"
+                            data-id="${escaparHtml(reg.id)}"
+                            title="Corregir"
+                            aria-label="Corregir">
+                        <i class="bi bi-pencil"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-admin-peligro btn-eliminar-asist" data-id="${escaparHtml(reg.id)}">
-                        Eliminar
+                    <button type="button"
+                            class="btn-accion-icono peligro btn-eliminar-asist"
+                            data-id="${escaparHtml(reg.id)}"
+                            title="Eliminar"
+                            aria-label="Eliminar">
+                        <i class="bi bi-trash3"></i>
                     </button>
                 </div>
             </td>
@@ -327,7 +342,7 @@ async function cargarAsistencias() {
     }
 }
 
-// Filtrado automático al cambiar empleado o fechas
+// Filtrado automatico al cambiar empleado o fechas
 formFiltros?.addEventListener("submit", async (e) => {
     e.preventDefault();
     await cargarAsistencias();
@@ -345,7 +360,7 @@ filtroHasta?.addEventListener("change", async () => {
     await cargarAsistencias();
 });
 
-// Limpiar filtros y recargar automáticamente
+// Limpiar filtros y recargar automaticamente
 btnLimpiar?.addEventListener("click", async () => {
     if (filtroEmpleado) {
         filtroEmpleado.value = "";
