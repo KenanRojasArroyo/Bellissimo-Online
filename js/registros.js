@@ -1,6 +1,15 @@
 import { auth, db } from "./firebase-config.js";
 import { signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { montarHeader, montarFooter } from "./layout.js";
+
+montarHeader({
+    contenedorId: "master-header",
+    basePath: ".",
+    nombreId: "saludo-empleado",
+    mostrarNav: false
+});
+montarFooter({ contenedorId: "master-footer", basePath: "." });
 
 const btnRegistrar = document.getElementById("btn-registrar");
 const modalError = document.getElementById("modal-error");
@@ -316,10 +325,4 @@ function obtenerFechaVisual(fecha = new Date()) {
     const mes = MESES_CORTOS_ES[fecha.getMonth()];
     const anio = fecha.getFullYear();
     return `${dia} ${mes}, ${anio}`;
-}
-
-// Actualiza el anio del footer automaticamente
-const anioFooter = document.getElementById("anio-footer");
-if (anioFooter) {
-    anioFooter.textContent = new Date().getFullYear();
 }

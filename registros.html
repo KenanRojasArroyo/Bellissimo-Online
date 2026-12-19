@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bellissimo • Registros</title>
-    <link rel="icon" type="image/png" href="img/logoBellissimo.png"/>
+    <link rel="icon" type="image/png" href="img/logoBellissimo.png" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/base.css" />
@@ -18,20 +18,7 @@
         <div class="card card-registros shadow border-0 overflow-hidden">
 
             <!-- Header integrado dentro de la tarjeta -->
-            <div class="card-header registros-card-header d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-2 overflow-hidden">
-                    <img src="img/logoBellissimo.png" alt="Bellissimo Florería" class="logo-header flex-shrink-0">
-                    <div class="text-start overflow-hidden">
-                        <div class="small text-muted lh-1">Hola,</div>
-                        <h6 id="saludo-empleado" class="fw-bold mb-0 text-truncate">Cargando...</h6>
-                    </div>
-                </div>
-
-                <div class="text-end flex-shrink-0 ms-2">
-                    <div id="reloj-vivo" class="reloj-header lh-1">--:--</div>
-                    <div id="fecha-actual" class="fecha-header text-muted mt-1"></div>
-                </div>
-            </div>
+            <div id="master-header"></div>
 
             <!-- Cuerpo de la tarjeta con los registros -->
             <div class="card-body text-center">
@@ -65,7 +52,7 @@
 
         <!-- Acciones secundarias fuera de la tarjeta -->
         <div class="acciones-externas d-flex justify-content-between align-items-center gap-2 mt-3">
-            <a id="link-admin" href="/admin/asistencias.html" class="btn btn-sm btn-registrar-principal py-2 px-3 d-none">
+            <a id="link-admin" href="admin/asistencias.html" class="btn btn-sm btn-registrar-principal py-2 px-3 d-none">
                 Administración
             </a>
             <button id="btn-logout" type="button" class="btn btn-sm btn-registrar-principal py-2 px-3 ms-auto">
@@ -74,26 +61,23 @@
         </div>
     </main>
 
-    <footer class="text-center text-muted app-footer">
-        &copy; <span id="anio-footer"></span> Bellissimo Florería
-    </footer>
+    <div id="master-footer"></div>
 
-    <!-- Modal / Bottom-sheet de error superpuesto -->
+    <!-- Modal de error superpuesto -->
     <div id="modal-error" class="error-overlay d-none" role="dialog" aria-modal="true" aria-labelledby="texto-estado">
         <div class="error-sheet">
-            <button id="btn-cerrar-error" type="button" class="btn-cerrar-sheet" aria-label="Cerrar">
-                &times;
-            </button>
+            <button id="btn-cerrar-error" type="button" class="btn-close btn-cerrar-moderno"
+                aria-label="Cerrar"></button>
 
-            <div class="error-icon-wrap" aria-hidden="true">
-                <span class="error-exclamation">!</span>
+            <div class="modal-icono-moderno icono-aviso" aria-hidden="true">
+                <i class="bi bi-exclamation-circle"></i>
             </div>
 
-            <p id="texto-estado" class="error-mensaje mb-4">
+            <p id="texto-estado" class="modal-texto-aviso mb-4">
                 Ocurrió un error al verificar tu ubicación.
             </p>
 
-            <button id="btn-reintentar" type="button" class="btn btn-lg w-100 py-3 fw-bold btn-reintentar-sheet">
+            <button id="btn-reintentar" type="button" class="btn btn-lg w-100 py-2 fw-bold btn-reintentar-sheet">
                 Reintentar
             </button>
         </div>
