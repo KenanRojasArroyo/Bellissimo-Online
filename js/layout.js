@@ -57,3 +57,35 @@ export function montarHeader({
         </div>
     `;
 }
+
+export function montarFooter({
+    contenedorId = "master-footer",
+    incluirAccionesAdmin = false,
+    basePath = ".."
+} = {}) {
+    const slot = document.getElementById(contenedorId);
+    if (!slot) return;
+
+    const prefijo = basePath.replace(/\/+$/, "");
+    const anioActual = new Date().getFullYear();
+
+    const accionesHtml = incluirAccionesAdmin
+        ? `
+            <div class="admin-acciones d-flex flex-wrap align-items-center justify-content-center gap-2">
+                <a href="${prefijo}/registros.html" class="btn btn-sm btn-registrar-principal py-2 px-3">
+                    Ir al checador
+                </a>
+                <button id="btn-logout" type="button" class="btn btn-sm btn-registrar-principal py-2 px-3">
+                    Cerrar sesión
+                </button>
+            </div>
+        `
+        : "";
+
+    slot.innerHTML = `
+        ${accionesHtml}
+        <footer class="text-center text-muted app-footer">
+            &copy; ${anioActual} Bellissimo Florería
+        </footer>
+    `;
+}
