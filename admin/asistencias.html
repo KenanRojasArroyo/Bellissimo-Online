@@ -78,12 +78,31 @@
                         </table>
                     </div>
 
-                    <div id="paginacion-asistencias" class="d-flex justify-content-start mt-3 d-none">
+                    <div id="paginacion-asistencias"
+                        class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3 d-none">
+
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="registros-por-pagina" class="mb-0 text-nowrap">
+                                Elementos por página:
+                            </label>
+
+                            <select id="registros-por-pagina"
+                                class="form-select form-select-sm select-filtro-admin selector-paginacion">
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6" selected>6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+
                         <nav aria-label="Paginación de asistencias">
                             <ul id="controles-paginacion" class="paginacion-cuadrada mb-0"></ul>
                         </nav>
-                    </div>
 
+                    </div>
                 </div>
             </section>
         </main>
